@@ -12,4 +12,4 @@ namespace bsp
 
     template < typename T >
     concept is_bitfield = std::derived_from<T, bitfield_tag>;
-};
+}

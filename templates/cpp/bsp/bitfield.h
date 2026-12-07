@@ -3,6 +3,7 @@
 #include "utility.h"
 #include "tags.h"
 
+#include <type_traits>
 #include <cstdint>
 #include <concepts>
 
@@ -27,7 +28,7 @@ namespace bsp
         // declared inside the parent register, which is incomplete there.
         static_assert(is_register<Parent>);
         static_assert(
-            BitLength < bit_sizeof<typename Parent::word> &&
+            BitLength <= bit_sizeof<typename Parent::word> &&
             BitLength > 0 &&
             BitOffset + BitLength <= bit_sizeof<typename Parent::word>
         );
@@ -48,18 +49,46 @@ namespace bsp
         static constexpr std::uint32_t kBitOffset = BitOffset;
         static constexpr std::uint32_t kBitLength = BitLength;
         static constexpr access        kAccess    = Access;
-        static constexpr word          kMask      = ((1u << BitLength) - 1u) << BitOffset;
-        static constexpr word          kInvMask   = ~kMask;
+        static constexpr word          kMask      = 
+            (BitLength == bit_sizeof<typename Parent::word>) 
+            ? ~word{0}
+            : ((1u << BitLength) - 1u) << BitOffset
+        ;
 
-        [[nodiscard]] static word encode(write_type value) noexcept {
-            return static_cast<word>(value) << kBitOffset;
+        static constexpr word          kInvMask   = static_cast<word>(~kMask);
+
+        [[nodiscard]] static constexpr word encode(write_type value) noexcept {
+            return (static_cast<word>(value) << kBitOffset) & kMask;
         }
 
-        [[nodiscard]] static read_type decode(word register_value) noexcept {
+        [[nodiscard]] static constexpr read_type decode(word register_value) noexcept {
             return static_cast<read_type>(
                 (register_value & kMask) >> kBitOffset
             );
         }
+    };
+
+    template <
+        typename Parent,
+        std::uint32_t FieldBitOffset,
+        std::uint32_t FieldBitLength,
+        access FieldAccess,
+        std::size_t Dim,
+        std::size_t FieldStride,
+        bitfield_value_type FieldReadEnum = no_enum,
+        bitfield_value_type FieldWriteEnum = FieldReadEnum
+    >
+    struct bitfield_array_t 
+    {
+        template < std::size_t Index > requires (Index < Dim) 
+        using at = bitfield_t<
+            Parent,
+            FieldBitOffset + Index * FieldStride, 
+            FieldBitLength,
+            FieldAccess,
+            FieldReadEnum,
+            FieldWriteEnum
+        >;
     };
 
     template < is_bitfield... Fields >
@@ -88,4 +117,4 @@ namespace bsp
     template < is_bitfield... Fields >
         requires (sizeof...(Fields) >= 1 && same_bitfield_parent_v<Fields...>)
     using common_bitfield_parent_t = common_bitfield_parent<Fields...>::type;
-};
+}

@@ -8,3 +8,8 @@ rp2350:
 
 rt1064:
 	cargo run -- svds/MIMXRT1064.xml h -t cpp -d -o outputs/rt1064
+
+clean:
+	rm -r outputs/nrf54/*
+	rm -r outputs/rp2350/*
+	rm -r outputs/rt1064/*

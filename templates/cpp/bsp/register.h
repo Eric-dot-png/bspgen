@@ -4,11 +4,13 @@
 #include "tags.h"
 #include "bitfield.h"
 
+#include <cstddef>
+
 namespace bsp 
 {
     template < 
         addressable Parent, 
-        uint Word, 
+        register_word Word, 
         std::uint32_t Offset, 
         access Access,
         Word ResetValue
@@ -27,7 +29,7 @@ namespace bsp
         static constexpr auto kResetValue = ResetValue;
     };    
     
-    template < addressable Parent, uint Word, std::uint32_t Offset, 
+    template < addressable Parent, register_word Word, std::uint32_t Offset, 
                access Access, Word ResetValue, std::size_t Dim>
     struct register_array_t 
     {
@@ -57,14 +59,39 @@ namespace bsp
             std::uint32_t BitOffset,
             std::uint32_t BitLength,
             access BitFieldAccess,
-            bitfield_value_type Enumeration = no_enum
+            bitfield_value_type ReadEnum = no_enum,
+            bitfield_value_type WriteEnum = ReadEnum
         > requires (Index < Dim)
-        using field = bitfield_t<
+        using make_bitfield = bitfield_t<
             at<Index>,
             BitOffset,
             BitLength,
             BitFieldAccess,
-            Enumeration
+            ReadEnum,
+            WriteEnum
+        >;
+
+        /// Field array alias for a specific register at an index to make 
+        /// constructing field arrayss for register arrays easier
+        template <
+            std::size_t Index,
+            std::uint32_t FieldBitOffset,
+            std::uint32_t FieldBitLength,
+            access FieldAccess,
+            std::size_t FieldArrayDim,
+            std::size_t FieldStride,
+            bitfield_value_type FieldReadEnum = no_enum,
+            bitfield_value_type FieldWriteEnum = FieldReadEnum
+        >
+        using make_bitfield_array = bitfield_array_t<
+            at<Index>,
+            FieldBitOffset,
+            FieldBitLength,
+            FieldAccess,
+            FieldArrayDim,
+            FieldStride,
+            FieldReadEnum,
+            FieldWriteEnum
         >;
     };
 

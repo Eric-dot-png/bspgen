@@ -21,4 +21,4 @@ namespace bsp
             Stride * Index
         >;
     };
-};
+}
