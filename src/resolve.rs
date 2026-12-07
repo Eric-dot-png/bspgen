@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 use svd_rs::{
-    ClusterInfo, Field, MaybeArray, Peripheral, PeripheralInfo, RegisterCluster, RegisterInfo, RegisterProperties
+    ClusterInfo, Device, Field, MaybeArray, Peripheral, PeripheralInfo, RegisterCluster, RegisterInfo, RegisterProperties
 };
 
 
@@ -43,11 +43,16 @@ impl std::fmt::Display for DerivationErr {
 
 impl std::error::Error for DerivationErr {}
 
-pub fn derivations(
-    peris: &mut [Peripheral]
+pub fn peripheral_derivations(
+    device: &mut Device,
 ) -> Result<(), DerivationErr> {
+    for peri in device.peripherals.iter_mut() {
+        derive_default_register_props(&device.default_register_properties, 
+                                      &mut peri.default_register_properties);
+    }
+
     let (bases, derived): (Vec<&mut Peripheral>, Vec<&mut Peripheral>) =
-        peris.iter_mut().partition(|p| p.derived_from.is_none());
+        device.peripherals.iter_mut().partition(|p| p.derived_from.is_none());
 
     let mut table = SourceTable::new();
     for base in bases {
@@ -57,6 +62,13 @@ pub fn derivations(
     for child in derived {
         let Some(parent_name) = child.derived_from.clone() else { continue };
         derive_into(&table, &parent_name, child)?;
+    }
+
+    for peri in device.peripherals.iter_mut() {
+        let info = peripheral_info_mut(peri);
+        if let Some(registers) = &mut info.registers {
+            derive_register_props_down(&info.default_register_properties, registers);
+        }
     }
     Ok(())
 }
@@ -118,7 +130,26 @@ fn derive_default_register_props(
         child.reset_mask = parent.reset_mask.clone()
     }
 }
-    
+
+/// Apply default register properties to every register in `children`,
+/// recursing into clusters (a cluster's own defaults override its parent's).
+fn derive_register_props_down(
+    parent: &RegisterProperties,
+    children: &mut [RegisterCluster]
+) {
+    for child in children {
+        match child {
+            RegisterCluster::Register(reg) => {
+                derive_default_register_props(parent, &mut reg.properties)
+            }
+            RegisterCluster::Cluster(cluster) => {
+                let info = &mut **cluster;
+                derive_default_register_props(parent, &mut info.default_register_properties);
+                derive_register_props_down(&info.default_register_properties, &mut info.children);
+            }
+        }
+    }
+}
 
 /// Merge a single peripheral into a peripheral table
 fn merge_into<'a>(

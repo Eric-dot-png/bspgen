@@ -41,7 +41,7 @@ fn main() -> anyhow::Result<()> {
 
     // Resolve inheritance before filtering so ignored peripherals can still
     // serve as parents for peripherals that remain in the output.
-    resolve::derivations(&mut device.peripherals)?;
+    resolve::peripheral_derivations(&mut device)?;
     if let Some(name_config) = naming { 
         naming::filter_ignored(&name_config, &mut device.peripherals)?;
         naming::apply(&name_config, &mut device.peripherals);
