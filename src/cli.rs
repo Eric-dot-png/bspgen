@@ -9,12 +9,13 @@ pub struct Args {
     pub svd: PathBuf,
 
     /// File extension
+    #[arg(short, long, default_value="h")]
     pub ext: String,
 
     /// Code generation template: the name of a built-in template (e.g. cpp)
     /// or a path to a template directory. An existing directory takes
     /// precedence over a built-in of the same name.
-    #[arg(short, long)]
+    #[arg(short, long, default_value="cpp")]
     pub templates: PathBuf,
 
     /// Output directory
