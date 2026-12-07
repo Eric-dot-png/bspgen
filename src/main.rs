@@ -32,7 +32,7 @@ fn main() -> anyhow::Result<()> {
         println!("{:?}", args);
     }
     
-    let mut device : svd_rs::Device = parse_xml(args.svd)?;
+    let mut device : Device = parse_xml(args.svd)?;
     if args.debug {
         println!("Parsed device xml/svd file");
     }
@@ -46,6 +46,7 @@ fn main() -> anyhow::Result<()> {
         naming::filter_ignored(&name_config, &mut device.peripherals)?;
         naming::apply(&name_config, &mut device.peripherals);
     }
+    resolve::enums(&mut device);
 
     let templates = cli::resolve_template_dir(&args.templates)?;
     let backend = Backend::new(

@@ -1,7 +1,36 @@
 use std::{collections::HashMap, ops::{Deref, DerefMut}};
 use svd_rs::{
-    ClusterInfo, Device, Field, MaybeArray, Peripheral, PeripheralInfo, RegisterCluster, RegisterInfo, RegisterProperties
+    ClusterInfo, Device, Field, MaybeArray, Peripheral, PeripheralInfo, RegisterCluster, RegisterInfo, RegisterProperties, Usage
 };
+
+pub fn enums(device: &mut Device) {
+    device.peripherals.iter_mut().for_each(|x| enums_helper(x))
+}
+
+fn enums_helper(peri: &mut Peripheral) {
+    for register in peri.all_registers_mut() {
+        let rname : String = register.name.clone();
+        for field in register.fields_mut() {
+            let justone : bool = field.enumerated_values.len() == 1;
+            let fname : String = field.name.clone();
+            for enumeration in field.deref_mut().enumerated_values.iter_mut() {
+                if enumeration.name.is_none() {
+                    let usage_str = match enumeration.usage {
+                        _ if justone => "",
+                        None => "MISC_", // probably won't happen
+                        Some(Usage::Write) => "WRITE_",
+                        Some(Usage::Read) => "READ_",
+                        Some(Usage::ReadWrite) => ""
+                    };
+                    enumeration.name = Some(
+                        format!("{}_{}_{}VALUES", rname, fname, usage_str)
+                    )
+                }
+            }
+        }
+    }
+}
+
 
 /// A type to represent a peripheral table for merging seperatly 
 /// defined peripherals into one peripheral.
