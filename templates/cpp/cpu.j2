@@ -1,0 +1,23 @@
+/*
+{{ license }}
+*/
+
+#include <string_view>
+
+namespace bsp 
+{
+    /// @brief Cpu name 
+    inline constexpr std::string_view kCpuName { "{{name}}" };
+
+    /// @brief Cpu Revision 
+    inline constexpr std::string_view kCpuRev { "{{rev}}" };
+
+    /// @brief Cpu Endian-ness 
+    inline constexpr std::string_view kCpuEndian { "{{endian}}" };
+    
+    /// @brief Does the cpu have an MPU? True if yes, false otherwise
+    inline constexpr bool kCpuHasMpu { {{mpu | lower}} };
+
+    /// @brief Does this cpu have an FPU? True if yes, false otherwise 
+    inline constexpr bool kCpuHasFpu { {{fpu | lower}} };
+};

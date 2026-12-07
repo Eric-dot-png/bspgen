@@ -1,0 +1,7 @@
+/*
+{{ license }}
+*/
+
+{% for peripheral in peripherals %}
+#include "{{ peripheral.file_stem }}.{{ extension }}"
+{% endfor %}

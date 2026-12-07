@@ -1,0 +1,245 @@
+use svd_rs::{Device};
+use minijinja::{context, path_loader, Environment, ErrorKind, Template, Value};
+use minijinja::syntax::SyntaxConfig;
+use minijinja::value::Serde;
+use std::path::{Path, PathBuf};
+use anyhow::Result;
+
+pub struct Backend<'a> {
+    /// device to operate on 
+    pub device: &'a Device,
+
+    /// minijinja enviornment 
+    pub env: Environment<'a>,
+
+    /// directory where the templates are located
+    pub template_dir: &'a PathBuf,
+
+    /// Output directory 
+    pub output_dir: &'a PathBuf, 
+
+    /// Output file extension
+    pub ext: &'a str,
+}
+
+#[derive(Debug, Clone)]
+pub enum Error {
+    NoReqTemplate{
+        name: &'static str, 
+        dir: PathBuf
+    },
+    DirectoryDNE{
+        name: &'static str, 
+        path: PathBuf
+    },
+    NoReqData{
+        obj_name: &'static str,
+        field_name: &'static str
+    },
+    OutputInTemplates{
+        output: PathBuf,
+        templates: PathBuf
+    }
+}
+
+impl std::fmt::Display for Error {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::NoReqTemplate{ name, dir } => {
+                write!(f, "required template \"{}\" missing from template directory \"{}\"", name,  dir.display())
+            }
+            Self::DirectoryDNE { name, path } => {
+                write!(f, "{} directory \"{}\" does not exist, or is not a directory", name, path.display())
+            },
+            Self::NoReqData { obj_name, field_name } => {
+                write!(f, "In parsed svd file, the field {} in {} is required but not found ", obj_name, field_name)
+            },
+            Self::OutputInTemplates { output, templates } => {
+                write!(f, "output directory \"{}\" must not be inside template directory \"{}\"", output.display(), templates.display())
+            }
+        }
+    }
+}
+
+impl std::error::Error for Error { }
+
+impl<'a> Backend<'a> {
+    /// Creates a new Backend 
+    pub fn new(
+        device: &'a Device, 
+        template_dir: &'a PathBuf,
+        output_dir: &'a PathBuf,
+        ext: &'a str,
+    ) -> Result<Self> {
+        if !template_dir.try_exists()? || !template_dir.is_dir() {
+            Err(Error::DirectoryDNE{
+                name: "Template", 
+                path: template_dir.to_path_buf()
+            }.into())
+        }
+        else if !output_dir.try_exists()? || !output_dir.is_dir() {
+            Err(Error::DirectoryDNE{
+                name: "Output", 
+                path: output_dir.to_path_buf()
+            }.into())
+        }
+        else if output_dir.canonicalize()?.starts_with(template_dir.canonicalize()?) {
+            // the static file copy would otherwise walk its own output
+            Err(Error::OutputInTemplates{
+                output: output_dir.to_path_buf(),
+                templates: template_dir.to_path_buf()
+            }.into())
+        }
+        else {
+            let mut env = Environment::new();
+
+            env.set_syntax(
+                SyntaxConfig::builder()
+                    .trim_blocks(true)
+                    .lstrip_blocks(true)
+                    .build()?
+            );
+
+            env.add_filter("oneline", oneline);
+            env.add_filter("hex", hex);
+            env.set_loader(path_loader(template_dir));
+            Ok( Backend{device, env, template_dir, output_dir, ext} )
+        }
+    }
+
+    /// Looks up a template. `None` if the template directory does not have it.
+    fn get_template(
+        &self, 
+        name: &'static str
+    ) -> Result<Option<Template<'_,'_>>> {
+        match self.env.get_template(name) {
+            Ok(template) => Ok(Some(template)),
+            Err(e) if e.kind() == ErrorKind::TemplateNotFound => Ok(None),
+            // the template exists, but cannot be loaded or compiled
+            Err(e) => Err(e.into()),
+        }
+    }
+
+    fn required_template(&self, name: &'static str) -> Result<Template<'_,'_>> {
+        self.get_template(name)?.ok_or_else(|| {
+            Error::NoReqTemplate {
+                name,
+                dir: self.template_dir.to_path_buf()
+            }.into()
+        })
+    }
+
+    /// Copies every non-`.j2` file under the template directory into the
+    /// output directory, preserving relative paths. Returns the number of
+    /// files copied.
+    pub fn copy_static_files(&self) -> anyhow::Result<usize> {
+        fn walk(dir: &Path, root: &Path, out: &Path, n: &mut usize) -> Result<()> {
+            for entry in std::fs::read_dir(dir)? {
+                let path = entry?.path();
+                if path.is_dir() {
+                    walk(&path, root, out, n)?;
+                } else if path.extension().and_then(|e| e.to_str()) != Some("j2") {
+                    let dest = out.join(path.strip_prefix(root)?);
+                    if let Some(parent) = dest.parent() {
+                        std::fs::create_dir_all(parent)?;
+                    }
+                    std::fs::copy(&path, &dest)?;
+                    *n += 1;
+                }
+            }
+            Ok(())
+        }
+
+        let mut n = 0;
+        walk(self.template_dir, self.template_dir, self.output_dir, &mut n)?;
+        Ok(n)
+    }
+
+    pub fn render_general(&self) -> anyhow::Result<bool> {
+        const TEMPLATE : &str = "general.j2";
+        let Some(template) = self.get_template(TEMPLATE)? else {
+            return Ok(false);
+        };
+        let out = template.render(context! {
+            license            => &self.device.license_text,
+            vendor             => &self.device.vendor,
+            vendor_id          => &self.device.vendor_id,
+            name               => &self.device.name,
+            series             => &self.device.series, 
+            version            => &self.device.version,
+            description        => &self.device.description,
+            svd_schema_version => &self.device.schema_version,
+        })?;
+
+        let path = self.output_dir.join(format!("general.{}", self.ext));
+        std::fs::write(path, out.as_bytes())?;
+        Ok(true)
+    }
+
+    pub fn render_cpu(&self) -> anyhow::Result<bool> {
+        const TEMPLATE : &str = "cpu.j2";
+        let Some(template) = self.get_template(TEMPLATE)? else {
+            return Ok(false)
+        };
+        let cpu = self.device.cpu.as_ref().ok_or(Error::NoReqData{
+            obj_name: "device",
+            field_name: "cpu"
+        })?;
+
+        let out = template.render(context! {
+            license => &self.device.license_text,
+            name    => &self.device.name,
+            rev     => &cpu.revision,
+            endian  => cpu.endian.as_str(),
+            mpu     => &cpu.mpu_present,
+            fpu     => &cpu.fpu_present
+        })?;
+
+        let path = self.output_dir.join(format!("cpu.{}", self.ext));
+        std::fs::write(path, out.as_bytes())?;
+        Ok(true)
+    }
+
+    /// Renders `peripheral.j2` once per group of peripherals that share a
+    /// layout, into `<file_stem>.<ext>`, and then the optional
+    /// `peripherals.j2` once, with all of them.
+    pub fn render_peripherals(&self) -> anyhow::Result<bool> {
+        const TEMPLATE : &str = "peripheral.j2";
+        const INDEX_TEMPLATE : &str = "peripherals.j2";
+        let _template = self.required_template(TEMPLATE)?;
+
+        // let contexts = model::build_groups(&resolve::peripherals(self.device)?)?;
+        //
+        // for peripheral in &contexts {
+        //     let out = template.render(context! {
+        //         license     => &self.device.license_text,
+        //         device_name => &self.device.name,
+        //         peripheral  => Value::from(Serde(peripheral)),
+        //         extension   => self.ext,
+        //     })?;
+        //     let path = self.output_dir.join(format!("{}.{}", peripheral.file_stem, self.ext));
+        //     std::fs::write(path, out.as_bytes())?;
+        // }
+        //
+        // if let Some(index) = self.get_template(INDEX_TEMPLATE)? {
+        //     let out = index.render(context! {
+        //         license     => &self.device.license_text,
+        //         device_name => &self.device.name,
+        //         peripherals => Value::from(Serde(&contexts)),
+        //         extension   => self.ext,
+        //     })?;
+        //     let path = self.output_dir.join(format!("peripherals.{}", self.ext));
+        //     std::fs::write(path, out.as_bytes())?;
+        //     return Ok(true)
+        // }
+        Ok(false)
+    }
+}
+
+fn hex(int: u32) -> String {
+    format!("0x{:X}", int)
+}   
+
+fn oneline(text: &str) -> String {
+    text.trim().replace("\r", "").replace("\n", " ")
+}   

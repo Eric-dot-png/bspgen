@@ -1,0 +1,23 @@
+/*
+{{ license }}
+*/
+
+#include <string_view>
+
+namespace bsp 
+{
+    /// @brief Vendor string 
+    inline constexpr std::string_view kVendor { "{{vendor}}" }; 
+  
+    /// @brief Vendor id string 
+    inline constexpr std::string_view kVendorId { "{{vendor_id}}" };
+
+    /// @brief Device name 
+    inline constexpr std::string_view kDeviceName { "{{name}}" };
+
+    /// @brief Device series 
+    inline constexpr std::string_view kDeviceSeries { "{{series}}" };
+
+    /// @brief Device version 
+    inline constexpr std::string_view kDeviceVersion { "{{version}}" };
+};

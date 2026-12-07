@@ -1,0 +1,77 @@
+use clap::Parser;
+use std::path::{Path, PathBuf};
+
+/// BSP source code generator 
+#[derive(Parser,Debug)]
+#[command(version, about="Generate a bsp from a set of templates", long_about=None)]
+pub struct Args {
+    /// Input SVD file to generate from 
+    pub svd: PathBuf,
+
+    /// File extension
+    pub ext: String,
+
+    /// Code generation template: the name of a built-in template (e.g. cpp)
+    /// or a path to a template directory. An existing directory takes
+    /// precedence over a built-in of the same name.
+    #[arg(short, long)]
+    pub templates: PathBuf,
+
+    /// Output directory
+    #[arg(short, long, default_value=".")]
+    pub output: PathBuf,
+
+    #[arg(short, long)]
+    pub debug: bool, 
+}
+
+pub fn parse_args() -> Args {
+    Args::parse()
+}
+
+/// Directories that may hold the built-in templates, in search order.
+fn builtin_roots() -> Vec<PathBuf> {
+    let mut roots = Vec::new();
+    if let Some(dir) = std::env::current_exe().ok().and_then(|exe| exe.parent().map(|p| p.to_path_buf())) {
+        roots.push(dir.join("templates"));
+    }
+    roots.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("templates"));
+    roots
+}
+
+/// Names of the built-in templates that can be selected with `-t <name>`.
+fn builtin_names() -> Vec<String> {
+    let mut names: Vec<String> = builtin_roots()
+        .iter()
+        .filter_map(|root| std::fs::read_dir(root).ok())
+        .flatten()
+        .filter_map(|entry| entry.ok())
+        .filter(|entry| entry.path().is_dir())
+        .map(|entry| entry.file_name().to_string_lossy().into_owned())
+        .collect();
+    names.sort();
+    names.dedup();
+    names
+}
+
+/// Resolve the `--templates` argument to a template directory.
+///
+/// An existing directory is used as-is so users can supply their own
+/// templates. Otherwise a bare name is looked up among the built-in templates.
+pub fn resolve_template_dir(arg: &Path) -> anyhow::Result<PathBuf> {
+    if arg.is_dir() {
+        return Ok(arg.to_path_buf());
+    }
+
+    if arg.components().count() == 1 {
+        if let Some(found) = builtin_roots().into_iter().map(|root| root.join(arg)).find(|p| p.is_dir()) {
+            return Ok(found);
+        }
+    }
+
+    anyhow::bail!(
+        "template '{}' is not a directory or a built-in template (built-in: {})",
+        arg.display(),
+        builtin_names().join(", ")
+    )
+}

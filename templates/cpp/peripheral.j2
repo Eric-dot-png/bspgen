@@ -1,0 +1,193 @@
+
+{#-
+    Environment requirements:
+        trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True, 
+        autoescape=False
+
+    Optional model fields (arrays only, safe to omit):
+        member.stride   Byte distance between array elements (SVD dimIncrement).
+                        Defaults to the element size when absent.
+
+    Block tags are indented to show template nesting; text lines sit at their 
+    real output column.
+-#}
+
+{#- ---------------------------------------------------------------- macros -- -#}
+
+{% macro INT(num_bytes) -%}
+std::uint{{ num_bytes * 8 }}_t
+{%- endmacro -%}
+
+{% macro ACCESS(str) -%}
+{%- if str == "write-only" -%} access::wo
+{%- elif str == "read-write" -%} access::rw 
+{%- elif str == "read-only" -%} access::ro
+{%- elif str == "read-writeOnce" -%} access::rw1
+{%- elif str == "writeOnce" -%} access::w1
+{%- else -%} @TODO Access {{ str }}
+{%- endif -%}
+{%- endmacro -%}
+
+{#- "[N]" for arrays, "" otherwise -#}
+{% macro DIM(member) -%}
+{{ "[" ~ member.count ~ "]" if member.count is not none else "" }}
+{%- endmacro -%}
+
+{#- Single-line text for use in trailing // comments -#}
+{% macro ONELINE(text) -%}
+{{ text | trim | replace("\r", "") | replace("\n", " ") }}
+{%- endmacro -%}
+
+{#- Nested type definitions (register structs) for a member. Output is unindented. -#}
+{% macro REG_TYPES(member) %}
+{% if member.kind == "register" %}
+{% set reg = member.name %}
+{% set stride = member.stride | default(none) if member.count is not none else none %}
+{% set pad = stride - member.size if stride else 0 %}
+/// @brief {{ ONELINE(member.description) }}
+struct {{ reg }}_REGISTER : public ::bsp::reg_base<{{ INT(member.size)}}, {{ ACCESS(member.access) }}>
+{
+{%- if pad > 0 %}
+    std::uint8_t padding_[{{ pad }}]; ///< Pads each array element out to its stride.
+{%- endif %}
+{% for enum in member.enums %}
+
+    enum class {{ enum.name }} : word
+    {
+{% for e in enum.values %}
+        {{ e.name }} = {{ e.value }}{{ "," if not loop.last else "" }} ///< {{ ONELINE(e.description) if e.description is not none else "No description" }}
+{% endfor %}
+    };
+{% endfor %}
+{% for field in member.fields %}
+{% set name = field.name %}
+{% set enum_type = field.enum_type if field.enum_type else "::bsp::no_enum" %}
+{% if loop.first %}
+
+{% endif %}
+    /// @brief {{ ONELINE(field.description) }} 
+    using {{ name }} = ::bsp::field<{{ reg }}_REGISTER, {{ field.bit_offset }}, {{ field.width }}, {{ ACCESS(field.access) }}, {{ enum_type }}>;
+{% endfor %}
+};
+{% if stride %}
+static_assert(sizeof({{ reg }}_REGISTER) == {{ stride }}u);
+{% endif %}
+{% endif %}
+{% endmacro -%}
+
+{#- Render members and their register helper types recursively. -#}
+{% macro MEMBERS(members) %}
+{% for item in members %}
+{% set types = REG_TYPES(item) | trim %}
+{% if types %}
+{{ types }}
+
+{% endif %}
+{{ MEMBER(item) | trim }}
+{% endfor %}
+{% endmacro -%}
+
+{#- Data member declaration(s) for a member. Output is unindented. -#}
+{% macro MEMBER(member) %}
+{% if member.kind == "reserved" %}
+std::uint8_t {{ member.name | upper }}[{{ member.byte_amount }}];
+{% elif member.kind == "cluster" %}
+struct
+{
+{{ MEMBERS(member.layout.members) | trim | indent(4, first=true) }}
+} {{ member.name }}{{ DIM(member) }};
+{% elif member.kind == "register" %}
+{{ member.name }}_REGISTER {{ member.name }}{{ DIM(member) }};
+{% elif member.kind == "union" %}
+union
+{
+{% for arm in member.arms %}
+    struct
+    {
+{{ MEMBERS(arm) | trim | indent(8, first=true) }}
+    };
+{% endfor %}
+};
+{% endif %}
+{% endmacro -%}
+
+{#- ------------------------------------------------------------------ file -- -#}
+
+/*
+{{ license }}
+*/
+
+#pragma once
+
+#include <cstdint>
+#include <concepts> // for std::derived_from
+
+#include "register.hpp"
+
+/// @brief Peripheral definitions for {{ peripheral.name }}.
+/// {{ ONELINE(peripheral.description) }}
+namespace bsp::periph::{{ peripheral.name }}
+{
+    template <std::uintptr_t BaseAddress>
+    struct BASE 
+    {
+{% for mem in peripheral.layout.members %}
+{% set types = REG_TYPES(mem) | trim %}
+{% if types %}
+{{ types | indent(8, first=true) }}
+
+{% endif %}
+{% endfor %}
+{% for mem in peripheral.layout.members %}
+{{ MEMBER(mem) | trim | indent(8, first=true) }} ///< offset: {{ mem.offset }}
+{% endfor %}
+    };
+    static_assert(sizeof(BASE<0>) == {{ peripheral.layout.size_bytes }}u);
+    
+    /// @brief Instance enumeration of all {{ peripheral.name }} instances.
+    ///        The values of each member is the base address of that instance.
+    enum class instance : std::uintptr_t {
+        {% for inst in peripheral.instances %}
+        {{ inst.name }} = {{ inst.base_address }}{{ "," if not loop.last else "" }}
+        {% endfor %}
+    };
+
+    ///@brief Used to tag that a struct is a {{ peripheral.name }} instance.
+    struct instance_tag{ }; 
+
+    ///@brief Used to test if a type is a {{ peripheral.name }} instance. 
+    template < typename T >
+    concept is_instance = std::derived_from<T, instance_tag>;
+
+    /// Instance Type Forward Declaration
+    template < instance Instance >
+    struct INSTANCE_TYPE;
+    {% for inst in peripheral.instances %}
+
+    /// @brief INSTANCE_TYPE specialization for peripheral {{ peripheral.name }} instance {{ inst.name }}
+    template <> 
+    struct INSTANCE_TYPE<instance::{{ inst.name }}> : public instance_tag
+    {
+        /// @brief Instance enumeration value
+        static constexpr auto kInstance = instance::{{inst.name}};
+
+        /// @brief Base Address in memory
+        static constexpr auto kBaseAddress { 
+            static_cast<std::uintptr_t>(kInstance)
+        };
+
+        /// @brief Register layout type of this instance.
+        using type = ::bsp::periph::{{ peripheral.name }}::BASE<kBaseAddress>;
+
+        /// @brief Interrupts used by this instance.
+        enum class interrupts : int
+        {
+{% for interrupt in inst.interrupts %}
+            {{ interrupt.name }} = {{ interrupt.value }}{{ "," if not loop.last else "" }}{{ " ///< " ~ ONELINE(interrupt.description) if interrupt.description else "" }}
+{% endfor %}
+        };
+    };
+    {% endfor %}
+
+} // namespace bsp::periph::{{ peripheral.name }}
+
