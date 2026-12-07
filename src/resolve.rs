@@ -1,8 +1,7 @@
 use std::collections::HashMap;
 
 use svd_rs::{
-    ClusterInfo, Field, MaybeArray, Peripheral, PeripheralInfo, 
-    RegisterCluster, RegisterInfo
+    ClusterInfo, Field, MaybeArray, Peripheral, PeripheralInfo, RegisterCluster, RegisterInfo
 };
 
 /// A type to represent a peripheral table for merging seperatly 
@@ -22,6 +21,74 @@ pub fn merge<'a>(
     table
 }
  
+type SourceTable<'a> = HashMap<String, &'a Peripheral>;
+
+#[derive(Debug)]
+pub enum DerivationErr {
+    /// A peripheral with derived_from (String) was not in the slice 
+    /// of peripherals passed to derivations
+    MissingDerived{missing_parent: String, child: String},
+}
+
+impl std::fmt::Display for DerivationErr {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::MissingDerived { missing_parent, child } => write!(
+                f,
+                "peripheral '{child}' derives from missing peripheral '{missing_parent}'"
+            ),
+        }
+    }
+}
+
+impl std::error::Error for DerivationErr {}
+
+pub fn derivations(
+    peris: &mut [Peripheral]
+) -> Result<(), DerivationErr> {
+    let (bases, derived): (Vec<&mut Peripheral>, Vec<&mut Peripheral>) =
+        peris.iter_mut().partition(|p| p.derived_from.is_none());
+
+    let mut table = SourceTable::new();
+    for base in bases {
+        table.insert(base.name.to_owned(), base);
+    }
+
+    for child in derived {
+        let Some(parent_name) = child.derived_from.clone() else { continue };
+        derive_into(&table, &parent_name, child)?;
+    }
+    Ok(())
+}
+
+fn derive_into<'a>(
+    table: &SourceTable<'a>,
+    parent_name: &str, 
+    child: &'a mut Peripheral
+) -> Result<(), DerivationErr> {
+    let Some(parent) = table.get(parent_name) else {
+        return Err(DerivationErr::MissingDerived{
+            missing_parent: child.derived_from.clone().unwrap(),
+            child: child.name.clone()
+        })
+    };
+    let child_info = peripheral_info_mut(child);
+    let parent_info = peripheral_info(parent);
+    
+    if child_info.group_name.is_none() {
+        child_info.group_name = parent_info.group_name.clone();
+    }
+    if child_info.header_struct_name.is_none() {
+        child_info.header_struct_name = parent_info.header_struct_name.clone();
+    }
+    // default register properties here?
+    if child_info.registers.is_none() {
+        child_info.registers = parent_info.registers.clone();
+    }
+
+    Ok( () )
+}
+
 /// Merge a single peripheral into a peripheral table
 fn merge_into<'a>(
     peri: &'a Peripheral, 
@@ -263,6 +330,11 @@ fn fields_diff(left: &Option<Vec<Field>>, right: &Option<Vec<Field>>) -> Option<
 
 /// Get the info shared by single and array peripherals.
 fn peripheral_info(peri: &Peripheral) -> &PeripheralInfo {
+    match peri { MaybeArray::Single(x) | MaybeArray::Array(x, _) => x }
+}
+
+/// Get the info shared by single and array peripherals.
+fn peripheral_info_mut(peri: &mut Peripheral) -> &mut PeripheralInfo {
     match peri { MaybeArray::Single(x) | MaybeArray::Array(x, _) => x }
 }
 

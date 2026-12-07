@@ -32,11 +32,12 @@ fn main() -> anyhow::Result<()> {
         println!("{:?}", args);
     }
     
-    let device : svd_rs::Device = parse_xml(args.svd)?;
+    let mut device : svd_rs::Device = parse_xml(args.svd)?;
     if args.debug {
         println!("Parsed device xml/svd file");
     }
 
+    let _ = resolve::derivations(&mut device.peripherals)?;
     let _ = resolve::merge(&device.peripherals, args.debug);
 
     let templates = cli::resolve_template_dir(&args.templates)?;
