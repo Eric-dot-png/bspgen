@@ -1,8 +1,7 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, ops::{Deref, DerefMut}};
 use svd_rs::{
     ClusterInfo, Device, Field, MaybeArray, Peripheral, PeripheralInfo, RegisterCluster, RegisterInfo, RegisterProperties
 };
-
 
 /// A type to represent a peripheral table for merging seperatly 
 /// defined peripherals into one peripheral.
@@ -20,7 +19,8 @@ pub fn merge<'a>(
     }
     table
 }
- 
+
+
 type SourceTable<'a> = HashMap<String, &'a Peripheral>;
 
 /// Error type for when errors occur while propogating derivations.
@@ -72,7 +72,7 @@ pub fn peripheral_derivations(
     }
 
     for peri in device.peripherals.iter_mut() {
-        let info = peripheral_info_mut(peri);
+        let info = peri.deref_mut();
         if let Some(registers) = &mut info.registers {
             derive_register_props_down(&info.default_register_properties, registers);
         }
@@ -91,8 +91,8 @@ fn derive_into<'a>(
             child: child.name.clone()
         })
     };
-    let child_info = peripheral_info_mut(child);
-    let parent_info = peripheral_info(parent);
+    let child_info : &mut PeripheralInfo = child.deref_mut();
+    let parent_info : &PeripheralInfo = (*parent).deref();
     
     if child_info.group_name.is_none() {
         child_info.group_name = parent_info.group_name.clone();
@@ -118,23 +118,23 @@ fn derive_default_register_props(
     child: &mut RegisterProperties
 ) {
     if child.size.is_none() {
-        child.size = parent.size.clone()
+        child.size = parent.size
     }
 
     if child.access.is_none() {
-        child.access = parent.access.clone()
+        child.access = parent.access
     }
 
     if child.protection.is_none() {
-        child.protection = parent.protection.clone()
+        child.protection = parent.protection
     }   
 
     if child.reset_value.is_none() {
-        child.reset_value = parent.reset_value.clone()
+        child.reset_value = parent.reset_value
     }
 
     if child.reset_mask.is_none() {
-        child.reset_mask = parent.reset_mask.clone()
+        child.reset_mask = parent.reset_mask
     }
 }
 
@@ -181,7 +181,7 @@ fn merge_into<'a>(
             let key = &peri.name;
             if debug { 
                 println!(" >> Layouts did not match. Falling back to unique peripheral key {}", key);
-                let reason = layout_diff(peripheral_info(peri), peripheral_info(layout))
+                let reason = layout_diff(peri.deref(), layout.deref())
                     .unwrap_or_else(|| "an unreported layout property differs".into());
                 println!(" >> First layout difference: {}", reason);
             }
@@ -400,14 +400,3 @@ fn fields_diff(left: &Option<Vec<Field>>, right: &Option<Vec<Field>>) -> Option<
         _ => Some("field list presence differs".into()),
     }
 }
-
-/// Get the info shared by single and array peripherals.
-fn peripheral_info(peri: &Peripheral) -> &PeripheralInfo {
-    match peri { MaybeArray::Single(x) | MaybeArray::Array(x, _) => x }
-}
-
-/// Get the info shared by single and array peripherals.
-fn peripheral_info_mut(peri: &mut Peripheral) -> &mut PeripheralInfo {
-    match peri { MaybeArray::Single(x) | MaybeArray::Array(x, _) => x }
-}
-
