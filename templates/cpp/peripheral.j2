@@ -1,16 +1,6 @@
-{%- macro REMOVE_SUFFIX(text, suffix) -%}
-{%- set len = suffix | length -%}
-{%- if text is endingwith(suffix) -%}
-{{ text[:-len] }}
-{%- else -%}
-{{ text }}
-{%- endif -%}
-{%- endmacro -%}
-
 {%- macro IDENTIFIER(name) -%}
 {%- set bad_suffix = "[%s]" -%}
-{%- set name = REMOVE_SUFFIX(name, bad_suffix) -%}
-{{ name | lower }}
+{{ name | lower | replace(bad_suffix, "") }}
 {%- endmacro -%}
 
 {%- macro INTEGER(size_in_bits) -%}
@@ -53,26 +43,25 @@ enum class {{ IDENTIFIER(enum.name) }} {
 {%- endmacro -%}
 
 {%- macro DEFINE_FIELD_ENUMS(field) -%}
-{%- set name = IDENTIFIER(field.name) -%}
-{%- set readEnum = field | read_enumeration -%}
-{%- set writeEnum = field | write_enumeration -%}
-{%- if readEnum readEnum == writeEnum 
-
-
+{% for enum in field.enumeratedValues %}
+{{ DEFINE_ENUM(enum) }}
+{% endfor %}
 {%- endmacro -%}
 
 {%- macro DEFINE_FIELD(parent_name, field) -%}
-{%- set name = field.name -%}
+{%- set name = IDENTIFIER(field.name) -%}
 {%- set offset = (field | bit_offset) | hex -%}
 {%- set width = field | bit_width -%}
 {%- set access = ACCESS(field.access) if field.access else (parent_name + "::kAccess") -%}
 {%- set readEnum = field | read_enumeration -%}
 {%- set writeEnum = field | write_enumeration -%}
-// read: {{ readEnum }}
-// write: {{ writeEnum }}
+{%- set dim = field.dim -%}
+{%- set stride = (field.dimIncrement | hex) if dim else none -%}
+{%- set bspType = "bsp::bitfield_array_t" if dim else "bsp::bitfield_t" -%}
 
-using {{ name }} = bsp::bitfield_t<
-{{- parent_name }}, {{ offset }}, {{ length }}, {{ access }}
+using {{ name }} = {{ bspType }}<
+{{- parent_name }}, {{ offset }}, {{ width }}, {{ access }}
+{%- if dim and stride %}, {{ dim }}, {{ stride }} {%- endif -%}
 {{- ", " + (IDENTIFIER(readEnum.name) if readEnum else "bsp::no_enum") }}
 {{- ", " + (IDENTIFIER(writeEnum.name) if writeEnum else "bsp::no_enum") -}} 
 >;
@@ -99,6 +88,7 @@ using {{ name }} = {{ bspType }}<
 {% if fields %}
 {% for field in fields %}
 {{ DEFINE_FIELD_ENUMS(field) }}
+
 {{ DEFINE_FIELD(name, field) }}
 {% endfor %}
 {%- endif -%}
