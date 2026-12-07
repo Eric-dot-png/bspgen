@@ -27,6 +27,9 @@ pub struct Args {
 
     #[arg(short, long)]
     pub debug: bool, 
+
+    #[arg(short, long)]
+    pub verbose: bool,
 }
 
 pub fn parse_args() -> Args {

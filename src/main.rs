@@ -28,10 +28,7 @@ fn parse_xml(path: PathBuf) -> anyhow::Result<Device> {
 
 fn main() -> anyhow::Result<()> {
     let args = cli::parse_args();
-    if args.debug {
-        println!("{:?}", args);
-    }
-    
+
     let mut device : Device = parse_xml(args.svd)?;
     if args.debug {
         println!("Parsed device xml/svd file");
@@ -74,7 +71,7 @@ fn main() -> anyhow::Result<()> {
         println!("Warning: cpu info template not rendered")
     }
 
-    let rendered_extra = backend.render_peripherals(args.debug)?;
+    let rendered_extra = backend.render_peripherals(args.debug && args.verbose)?;
     if args.debug {
         if !rendered_extra {
             println!("Warning: did not render top-level peripherals file")
