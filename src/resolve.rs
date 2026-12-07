@@ -1,13 +1,16 @@
 use std::collections::HashMap;
 
-use svd_rs::{ClusterInfo, Field, MaybeArray, Peripheral, PeripheralInfo, RegisterCluster, RegisterInfo};
+use svd_rs::{
+    ClusterInfo, Field, MaybeArray, Peripheral, PeripheralInfo, 
+    RegisterCluster, RegisterInfo
+};
 
 /// A type to represent a peripheral table for merging seperatly 
 /// defined peripherals into one peripheral.
 type PeripheralTable<'a> = HashMap<String, (&'a Peripheral, Vec<&'a Peripheral>)>;
 
-/// Merge a vector of peripherals into a smaller vector, where instances have been
-/// collapsed.
+/// Merge a vector of peripherals into a smaller vector, where instances have 
+/// been collapsed.
 pub fn merge<'a>(
     peris: &'a [Peripheral],
     debug: bool,
@@ -19,6 +22,7 @@ pub fn merge<'a>(
     table
 }
  
+/// Merge a single peripheral into a peripheral table
 fn merge_into<'a>(
     peri: &'a Peripheral, 
     table: &mut PeripheralTable<'a>, 
@@ -40,8 +44,10 @@ fn merge_into<'a>(
         } else {
             let key = &peri.name;
             if debug { 
-                println!(" >> Layouts did not match. Falling back to unique \
-                         peripheral key {}", key)
+                println!(" >> Layouts did not match. Falling back to unique peripheral key {}", key);
+                let reason = layout_diff(peripheral_info(peri), peripheral_info(layout))
+                    .unwrap_or_else(|| "an unreported layout property differs".into());
+                println!(" >> First layout difference: {}", reason);
             }
             table.insert(key.to_owned(), (peri, vec![peri]));
         }
@@ -52,6 +58,7 @@ fn merge_into<'a>(
 fn trim_index_pattern(name: &str) -> &str {
     name.trim_matches(|c: char| c.is_ascii_digit() || c == '_')
 }
+
 
 /// Attempt to find a matching key for a peripheral in a table.
 /// Checks if values exist for the following keys (in this order):
@@ -170,5 +177,92 @@ impl SameLayout for PeripheralInfo {
             _ => false
         }
     }
+}
+
+/// Return the first difference between two peripheral layouts.
+fn layout_diff(left: &PeripheralInfo, right: &PeripheralInfo) -> Option<String> {
+    if left.default_register_properties != right.default_register_properties {
+        return Some("default register properties differ".into());
+    }
+    match (&left.registers, &right.registers) {
+        (Some(xs), Some(ys)) => {
+            if xs.len() != ys.len() {
+                return Some(format!("register/cluster count differs ({} vs {})", xs.len(), ys.len()));
+            }
+            for (index, (x, y)) in xs.iter().zip(ys).enumerate() {
+                if let Some(reason) = cluster_diff(x, y) {
+                    return Some(format!("item {}: {}", index, reason));
+                }
+            }
+        }
+        (None, None) => {}
+        _ => return Some("one peripheral has registers and the other does not".into()),
+    }
+    None
+}
+
+/// Return the first difference between two registers or clusters.
+fn cluster_diff(left: &RegisterCluster, right: &RegisterCluster) -> Option<String> {
+    match (left, right) {
+        (RegisterCluster::Register(x), RegisterCluster::Register(y)) => {
+            let name = &x.name;
+            let path = format!("register {}", name);
+            if x.address_offset != y.address_offset {
+                Some(format!("{} offset differs", path))
+            } else if x.properties != y.properties {
+                Some(format!("{} properties differ", path))
+            } else if x.datatype != y.datatype {
+                Some(format!("{} data type differs", path))
+            } else {
+                fields_diff(&x.fields, &y.fields).map(|d| format!("{} {}", path, d))
+            }
+        }
+        (RegisterCluster::Cluster(x), RegisterCluster::Cluster(y)) => {
+            let path = format!("cluster {}", x.name);
+            if x.address_offset != y.address_offset {
+                Some(format!("{} offset differs", path))
+            } else if x.header_struct_name != y.header_struct_name {
+                Some(format!("{} structure name differs", path))
+            } else {
+                if x.children.len() != y.children.len() {
+                    return Some(format!("{} child count differs ({} vs {})", path, x.children.len(), y.children.len()));
+                }
+                x.children.iter().zip(&y.children).enumerate().find_map(|(i, (a, b))| {
+                    cluster_diff(a, b).map(|d| format!("{} item {}: {}", path, i, d))
+                })
+            }
+        }
+        _ => Some("register/cluster kind differs".into()),
+    }
+}
+
+/// Return the first difference between two field lists.
+fn fields_diff(left: &Option<Vec<Field>>, right: &Option<Vec<Field>>) -> Option<String> {
+    match (left, right) {
+        (Some(xs), Some(ys)) => {
+            if xs.len() != ys.len() { return Some(format!("field count differs ({} vs {})", xs.len(), ys.len())); }
+            xs.iter().zip(ys).find_map(|(x, y)| {
+                let (xf, xd) = match x { MaybeArray::Single(f) => (f, None), MaybeArray::Array(f, d) => (f, Some(d)) };
+                let (yf, yd) = match y { MaybeArray::Single(f) => (f, None), MaybeArray::Array(f, d) => (f, Some(d)) };
+                let name = &xf.name;
+                if xd != yd {
+                    Some(format!("field {} array shape differs", name))
+                } else if xf.bit_range != yf.bit_range {
+                    Some(format!("field {} bit range differs", name))
+                } else if xf.access != yf.access {
+                    Some(format!("field {} access differs", name))
+                } else {
+                    None
+                }
+            })
+        }
+        (None, None) => None,
+        _ => Some("field list presence differs".into()),
+    }
+}
+
+/// Get the info shared by single and array peripherals.
+fn peripheral_info(peri: &Peripheral) -> &PeripheralInfo {
+    match peri { MaybeArray::Single(x) | MaybeArray::Array(x, _) => x }
 }
 
