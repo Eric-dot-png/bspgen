@@ -1,0 +1,8 @@
+remove_prefixes:
+  - "GLOBAL_"
+
+remove_suffixes:
+  - "_NS"
+
+pattern_ignore_list:
+  - ".*_S"

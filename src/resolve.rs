@@ -1,12 +1,12 @@
 use std::collections::HashMap;
-
 use svd_rs::{
     ClusterInfo, Field, MaybeArray, Peripheral, PeripheralInfo, RegisterCluster, RegisterInfo
 };
 
+
 /// A type to represent a peripheral table for merging seperatly 
 /// defined peripherals into one peripheral.
-type PeripheralTable<'a> = HashMap<String, (&'a Peripheral, Vec<&'a Peripheral>)>;
+pub type PeripheralTable<'a> = HashMap<String, (&'a Peripheral, Vec<&'a Peripheral>)>;
 
 /// Merge a vector of peripherals into a smaller vector, where instances have 
 /// been collapsed.
@@ -94,7 +94,7 @@ fn merge_into<'a>(
     peri: &'a Peripheral, 
     table: &mut PeripheralTable<'a>, 
     debug: bool
-) -> () {
+) {
     let key = key_for(peri, table);
     if debug { println!("Key for peripheral \"{}\": {:?}", peri.name, key); }
     let key = match key {
@@ -151,7 +151,7 @@ fn key_for<'a> (
 /// defaulting to the peripheral's name without trailing digits:
 ///     1. peripheral.header_struct_name 
 ///     2. peripheral.group_name 
-fn new_key_for<'a> (peri: &'a Peripheral) -> &'a str {
+fn new_key_for (peri: &Peripheral) -> &str {
     let info = match peri {
         MaybeArray::Single(x) => x,
         MaybeArray::Array(x, _) => x

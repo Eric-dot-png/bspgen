@@ -1,14 +1,14 @@
 mod cli;
 mod backend;
 mod resolve;
+mod naming;
 
-use svd_parser;
 use svd_rs::Device;
 use std::path::PathBuf;
 use std::io::Read;
-use anyhow;
 
 use backend::Backend;
+use crate::naming::NamingConfig;
 
 fn parse_xml(path: PathBuf) -> anyhow::Result<Device> {
     // open the file and read the raw xml into a string 
@@ -37,11 +37,23 @@ fn main() -> anyhow::Result<()> {
         println!("Parsed device xml/svd file");
     }
 
-    let _ = resolve::derivations(&mut device.peripherals)?;
-    let _ = resolve::merge(&device.peripherals, args.debug);
+    let naming = args.name_config.map(|v| NamingConfig::load(&v)).transpose()?;
+
+    // Resolve inheritance before filtering so ignored peripherals can still
+    // serve as parents for peripherals that remain in the output.
+    resolve::derivations(&mut device.peripherals)?;
+    if let Some(name_config) = naming { 
+        naming::filter_ignored(&name_config, &mut device.peripherals)?;
+        naming::apply(&name_config, &mut device.peripherals);
+    }
 
     let templates = cli::resolve_template_dir(&args.templates)?;
-    let backend = Backend::new(&device, &templates,&args.output, &args.ext)?;
+    let backend = Backend::new(
+        &device, 
+        &templates, 
+        &args.output, 
+        &args.ext
+    )?;
     if args.debug {
         println!("Backend created successfully");
     }
@@ -61,7 +73,7 @@ fn main() -> anyhow::Result<()> {
         println!("Warning: cpu info template not rendered")
     }
 
-    let rendered_extra = backend.render_peripherals()?;
+    let rendered_extra = backend.render_peripherals(args.debug)?;
     if args.debug {
         if !rendered_extra {
             println!("Warning: did not render top-level peripherals file")

@@ -1,9 +1,11 @@
 use svd_rs::{Device};
-use minijinja::{context, path_loader, Environment, ErrorKind, Template, Value};
+use minijinja::{context, path_loader, Environment, ErrorKind, Template};
 use minijinja::syntax::SyntaxConfig;
-use minijinja::value::Serde;
+use minijinja::{Value,value::Serde};
 use std::path::{Path, PathBuf};
 use anyhow::Result;
+
+use crate::resolve::merge;
 
 pub struct Backend<'a> {
     /// device to operate on 
@@ -203,35 +205,35 @@ impl<'a> Backend<'a> {
     /// Renders `peripheral.j2` once per group of peripherals that share a
     /// layout, into `<file_stem>.<ext>`, and then the optional
     /// `peripherals.j2` once, with all of them.
-    pub fn render_peripherals(&self) -> anyhow::Result<bool> {
+    pub fn render_peripherals(&self, debug: bool) -> anyhow::Result<bool> {
         const TEMPLATE : &str = "peripheral.j2";
         const INDEX_TEMPLATE : &str = "peripherals.j2";
-        let _template = self.required_template(TEMPLATE)?;
+        let template = self.required_template(TEMPLATE)?;
+        let merged_peripherals = merge(&self.device.peripherals, debug);
 
-        // let contexts = model::build_groups(&resolve::peripherals(self.device)?)?;
-        //
-        // for peripheral in &contexts {
-        //     let out = template.render(context! {
-        //         license     => &self.device.license_text,
-        //         device_name => &self.device.name,
-        //         peripheral  => Value::from(Serde(peripheral)),
-        //         extension   => self.ext,
-        //     })?;
-        //     let path = self.output_dir.join(format!("{}.{}", peripheral.file_stem, self.ext));
-        //     std::fs::write(path, out.as_bytes())?;
-        // }
-        //
-        // if let Some(index) = self.get_template(INDEX_TEMPLATE)? {
-        //     let out = index.render(context! {
-        //         license     => &self.device.license_text,
-        //         device_name => &self.device.name,
-        //         peripherals => Value::from(Serde(&contexts)),
-        //         extension   => self.ext,
-        //     })?;
-        //     let path = self.output_dir.join(format!("peripherals.{}", self.ext));
-        //     std::fs::write(path, out.as_bytes())?;
-        //     return Ok(true)
-        // }
+        for (peripheral_name, spec) in &merged_peripherals {
+            let out = template.render(context! {
+                license         => &self.device.license_text,
+                device_name     => &self.device.name,
+                peripheral_name => peripheral_name,
+                peripheral      => Value::from(Serde(spec)),
+                extension       => self.ext,
+            })?;
+            let path = self.output_dir.join(format!("{}.{}", peripheral_name, self.ext));
+            std::fs::write(path, out.as_bytes())?;
+        }
+
+        if let Some(index) = self.get_template(INDEX_TEMPLATE)? {
+            let out = index.render(context! {
+                license     => &self.device.license_text,
+                device_name => &self.device.name,
+                peripherals => Value::from(Serde(&merged_peripherals)),
+                extension   => self.ext,
+            })?;
+            let path = self.output_dir.join(format!("peripherals.{}", self.ext));
+            std::fs::write(path, out.as_bytes())?;
+            return Ok(true)
+        }
         Ok(false)
     }
 }

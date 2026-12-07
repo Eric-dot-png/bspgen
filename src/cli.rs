@@ -20,6 +20,10 @@ pub struct Args {
     /// Output directory
     #[arg(short, long, default_value=".")]
     pub output: PathBuf,
+    
+    /// Configuration for peripheral naming 
+    #[arg(short, long)]
+    pub name_config: Option<PathBuf>,
 
     #[arg(short, long)]
     pub debug: bool, 
@@ -63,10 +67,11 @@ pub fn resolve_template_dir(arg: &Path) -> anyhow::Result<PathBuf> {
         return Ok(arg.to_path_buf());
     }
 
-    if arg.components().count() == 1 {
-        if let Some(found) = builtin_roots().into_iter().map(|root| root.join(arg)).find(|p| p.is_dir()) {
-            return Ok(found);
-        }
+    if arg.components().count() == 1 && 
+        let Some(found) = builtin_roots().into_iter()
+                                         .map(|root| root.join(arg))
+                                         .find(|p| p.is_dir()) {
+        return Ok(found);
     }
 
     anyhow::bail!(
