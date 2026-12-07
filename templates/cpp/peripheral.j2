@@ -92,9 +92,12 @@ enum class {{ IDENTIFIER_LOWER(enum.name) }} {
 
 {%- set std_args  = [ offset, width, access ] -%}
 {%- set enum_args = [ 
-    (IDENTIFIER_LOWER(readEnum.name) if readEnum else none),
-    (IDENTIFIER_LOWER(writeEnum.name) if writeEnum else none) ] | reject("none") | unique
--%}
+    (
+        IDENTIFIER_LOWER(readEnum.name) if readEnum 
+        else ("bsp::no_enum" if writeEnum else none)
+    ),
+    ( IDENTIFIER_LOWER(writeEnum.name) if writeEnum else none )
+] | reject("none") | unique -%}
 {%- set array_args = [] if not dim else [ dim, stride ] -%}
 {%- set parent_args = [ parent_name ] if not parent_is_array else [ "Index" ] -%}
 {%- set args = parent_args + std_args + array_args + enum_args -%}
@@ -195,22 +198,30 @@ struct {{ name }} : bsp::scope<{{parent_name}}, {{ offset }}>
 #include <cstdint>
 
 {% set peripheral_name = IDENTIFIER_LOWER(peripheral_name) %}
+{% set peripheral_typename = peripheral_name + "_type" %}
 
 namespace mcu 
 {
-    /// @struct {{ peripheral_name }}
-    /// @brief {{ DESCRIPTION(spec.description) }}
+    /// @brief type definition for the {{ peripheral_name }} periphal group.
+    /// @tparam BaseAddress the base address of the peripheral instance
     template < std::uintptr_t BaseAddress >
-    struct {{ peripheral_name }}
+    struct {{ peripheral_typename }}
     {
         /// @brief Base address of the peripheral
         static constexpr auto kAddress = BaseAddress;
 
         {% if spec.registers is not none %}
         {% for register in spec.registers %}
-{{ DEFINE_REGISTER_TYPE(peripheral_name, register) | indent(width=8, first=True)}}
+{{ DEFINE_REGISTER_TYPE(peripheral_typename, register) | indent(width=8, first=True)}}
 
         {% endfor %}
         {% endif %} {#- if spec.registers is not none #}
     };
+
+    {% for instance in instances %}
+    /// @brief {{ DESCRIPTION(instance.description) }}
+    using {{ IDENTIFIER_LOWER(instance.name) }} = {{ peripheral_typename -}}
+    <{{ instance.baseAddress | hex }}>;
+
+    {% endfor %}
 }

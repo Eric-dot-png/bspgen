@@ -1,12 +1,13 @@
 #pragma once 
 
 #include "utility.h"
+#include <cstddef>
 
 namespace bsp 
 {
     template < 
         addressable Parent, 
-        template < addressable, std::uint32_t > typename Cluster,
+        template < typename, std::uint32_t > typename Cluster,
         std::uint32_t Offset, 
         std::size_t Stride, 
         std::size_t Dim 

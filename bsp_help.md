@@ -21,80 +21,40 @@ real `bsp::read<>/write<>` call will hit.
 
 ## Bugs (fix first)
 
-<!-- 1. **`write()` / `rmw()` use a member that does not exist** (`operations.h`). -->
-<!--    They take `typename Fields::value_type... values`, but `bitfield_t` defines -->
-<!--    `read_type` and `write_type` only. Any call is a hard error. Use -->
-<!--    `typename Fields::write_type`. -->
+<!-- 2. **Clusters: offset handling fixed, but cluster arrays still do not compile** -->
+<!--    (`cluster.h` + generated cluster structs). -->
+<!--    - Done: the generator emits `: bsp::scope<Parent, Offset>`, no longer double-counts -->
+<!--      the offset, and the `__` prefix is gone (`cluster_<name>`). -->
+<!--    - Not done: `cluster_array_t` declares -->
+<!--      `template <addressable, std::uint32_t> typename Cluster`, but the generated cluster is -->
+<!--      `template <bsp::addressable Parent, std::uint32_t Offset>`. As soon as -->
+<!--      `mcu::dppic<...>` is instantiated, clang rejects `tasks_chg` and `subscribe_chg` with -->
+<!--      `template template argument 'cluster_tasks_chg' is more constrained than template template parameter 'Cluster'`. -->
+<!--      `-fsyntax-only` on `peripherals.h` does not catch it because nothing is instantiated. -->
+<!--    - Fix: relax the parameter to `template <typename, std::uint32_t> typename Cluster`. -->
+<!--      I tried this in a scratch copy and `at<I>` then resolves to a different address per -->
+<!--      element, as intended. -->
 
-<!-- 2. **Clusters alias every array element and double-count the offset** -->
-<!--    (`cluster.h` + generated `__xxx` structs). -->
-<!--    - `cluster_array_t::at<I>` passes `Stride * I` as the `Offset` template argument, but -->
-<!--      the generated cluster does `: bsp::scope<Parent, 0x80>` with a literal and ignores -->
-<!--      `Offset`. All `Dim` elements therefore resolve to the same address. -->
-<!--    - For `subscribe_chg` the array is already placed at `0x80` -->
-<!--      (`cluster_array_t<dppic, __subscribe_chg, 0x80, ...>`) and the cluster then adds -->
-<!--      `0x80` again through `scope<Parent, 0x80>`. The address is off by `0x80`. -->
-<!--    - Fix: the generated cluster should be `: bsp::scope<Parent, Offset>`. The cluster's -->
-<!--      own offset belongs only on the `cluster_array_t`. The `0x0` in `__tasks_chg` is -->
-<!--      correct by coincidence. -->
-<!--    - The `__` prefix is reserved for the implementation in C++. Rename -->
-<!--      (`cluster_tasks_chg`, or drop the prefix). -->
-
-<!-- 3. **`bitfield_t` rejects full-width fields** (`bitfield.h`). -->
-<!--    `BitLength < bit_sizeof<word>` should be `<=`. 32-bit fields are common -->
-<!--    (`timer::cc`, rt1064 `gpio::dr`, `gdir`, `psr`, nrf `ficr` / `uicr` words). -->
-<!--    When you relax it, `kMask` must also handle `BitLength == word width`, because -->
-<!--    `1u << 32` is undefined. -->
-
-<!-- 4. **Masks are computed in `unsigned int`** (`bitfield.h`). -->
-<!--    `((1u << BitLength) - 1u) << BitOffset` is wrong for 64-bit words. For 8/16-bit words, -->
-<!--    `kInvMask = ~kMask` is an `int` that is negative after promotion, so narrowing it to -->
-<!--    the word type is an error in a constexpr initializer. Compute in `word`: -->
+<!-- 4. **Masks are computed in `unsigned int`: only half fixed** (`bitfield.h`). -->
+<!--    `kInvMask` is now `static_cast<word>(~kMask)`, which is correct. `kMask` is not: -->
+<!--    `((1u << BitLength) - 1u) << BitOffset` is still computed in `unsigned int`, so a field -->
+<!--    wider than 31 bits in a 64-bit word is wrong or non-constant. -->
+<!--    `bitfield_t<register_t<P, std::uint64_t, ...>, 8, 40, ...>` fails with -->
+<!--    `constexpr variable 'kMask' must be initialized by a constant expression`. -->
+<!--    The full-width case (`~word{0}`) is fine. Compute in `word`: -->
 <!--    ```cpp -->
 <!--    static constexpr word kMask = static_cast<word>( -->
 <!--        (BitLength == bit_sizeof<word> ? ~word{0} : ((word{1} << BitLength) - 1)) << BitOffset); -->
-<!--    static constexpr word kInvMask = static_cast<word>(~kMask); -->
 <!--    ``` -->
 
-<!-- 5. **`register_array_t` is not a register, and `bitfield_t` requires one.** -->
-<!--    It does not derive `register_tag`. Generated code does -->
-<!--    `bitfield_t<cc, ...>` where `cc` is the array, which trips -->
-<!--    `static_assert(is_register<Parent>)` and also has no `::word`. The `field<Index,...>` -->
-<!--    helper inside the array works around this, but the generator doesn't use it. Either -->
-<!--    tag the array and give it `word`, or have the generator always emit -->
-<!--    `cc::field<I, ...>` / `cc::at<I>`. -->
-
-<!-- 6. **Writes can clobber neighbours** (`bitfield_t::encode`). -->
-<!--    `static_cast<word>(value) << kBitOffset` does not mask. An enum/word value wider than the -->
-<!--    field bleeds into the adjacent fields. Mask with `kMask` after the shift. For -->
-<!--    `no_enum` fields, consider a debug-time or `consteval` range check. -->
-
-<!-- 7. **Missing includes.** `bitfield.h` uses `std::conditional_t`, `std::is_enum_v` and -->
-<!--    `std::true_type` without `<type_traits>`. `register.h` uses `std::size_t` without -->
-<!--    `<cstddef>`. They only work today through transitive includes. -->
-
-<!-- 8. **Stray `;` after the namespace closing brace** in `tags.h`, `bitfield.h`, `cluster.h` -->
-<!--    and `operations.h`, and `utility.h` ends `}   `. `-Wpedantic` (your -->
-<!--    `compile_flags.txt`) flags these as extra `;`. -->
 
 ## Design feedback
-
-### `PcTesting` as a leading `bool` on every call
-<!-- `bsp::read<false, F>()` at every call site is noisy and easy to get backwards. -->
-<!-- It is also a global compile-time switch encoded per call, so a test build and a -->
-<!-- target build need different source. Better options: -->
-<!-- - Make the backend a **policy**: `template <typename Backend = hw_backend>` or a single -->
-<!--   `BSP_HOST_TEST` macro / `bsp::backend` alias chosen once, so user code writes -->
-<!--   `bsp::read<F>()`. -->
-<!-- - Keep the `bool` form as an explicit override only if you really need both in one binary. -->
 
 ### The host mock is too weak to test with
 - `_debug_word` is a function-local static that is `const` for non-writable
   registers, so a test cannot set up a status register such as `read` / `ro` (UART
   RXNE, busy flags). Give the mock a `bsp::mock::set<Reg>(value)` / `peek<Reg>()`
   hook and drop the `const` in test mode.
-- The `@TODO reset value` is already resolved by `static ... { kResetValue }`. Remove
-  the stale comment.
 - Mock state persists across tests. Provide `bsp::mock::reset()`.
 - Write-to-clear and write-1-to-set semantics are not modelled. That is fine to
   document, but note it.
@@ -115,14 +75,11 @@ The SVD carries `modifiedWriteValues` / `readAction`. Consider having the genera
 carry that into a `kModifiedWrite` trait and `requires` it away from `rmw`.
 
 ### Naming and API surface
-<!-- - `bsp::uint` is a concept named like a type and will collide with `uint` typedefs -->
-<!--   in system headers. Use `unsigned_word` / `register_word`. -->
-<!-- - `accessable` is misspelled (`accessible`). `readable_v` / `type_readable_v` pairs are -->
-<!--   confusing: pick one name each. -->
-<!-- - `scope` is generic and `instance` is unused by any generated file. Delete -->
-<!--   `instance.h` or wire it into the peripherals file (`using timer0 = mcu::timer<0x...>`). -->
-<!--   The base address is currently only a template parameter on each peripheral, and -->
-<!--   nothing in the output says what the concrete addresses are. -->
+- `readable_v<Access>` / `type_readable_v<T>` (and the `writable` pair) are still both
+  present, which was the confusing part. They take different arguments (an `access`
+  value vs. a type with `kAccess`), but the names do not say so. Pick one name each,
+  or rename the value form (for example `access_readable_v`). Keep both only if you
+  want that distinction on purpose.
 - Pick one word for "register-level constant": `kAddress`, `kAccess`, `kResetValue`
   are consistent, which is good. Keep it.
 - `register_t::word` is declared as `using word = Word;` (it is a type, fine) but the

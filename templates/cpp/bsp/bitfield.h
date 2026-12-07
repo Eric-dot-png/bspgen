@@ -6,6 +6,7 @@
 #include <type_traits>
 #include <cstdint>
 #include <concepts>
+#include <cstddef>
 
 namespace bsp 
 { 
@@ -49,11 +50,11 @@ namespace bsp
         static constexpr std::uint32_t kBitOffset = BitOffset;
         static constexpr std::uint32_t kBitLength = BitLength;
         static constexpr access        kAccess    = Access;
-        static constexpr word          kMask      = 
-            (BitLength == bit_sizeof<typename Parent::word>) 
+        static constexpr word          kMask      = static_cast<word>(
+            BitLength == bit_sizeof<typename Parent::word>
             ? ~word{0}
-            : ((1u << BitLength) - 1u) << BitOffset
-        ;
+            : ((word{1} << BitLength) - 1) << BitOffset
+        );
 
         static constexpr word          kInvMask   = static_cast<word>(~kMask);
 
