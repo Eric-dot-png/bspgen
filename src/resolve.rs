@@ -23,6 +23,7 @@ pub fn merge<'a>(
  
 type SourceTable<'a> = HashMap<String, &'a Peripheral>;
 
+/// Error type for when errors occur while propogating derivations.
 #[derive(Debug)]
 pub enum DerivationErr {
     /// A peripheral with derived_from (String) was not in the slice 
@@ -43,6 +44,12 @@ impl std::fmt::Display for DerivationErr {
 
 impl std::error::Error for DerivationErr {}
 
+/// Function to propogate derivations down peripherals.
+///
+/// Propogates derivations in the following order:
+/// 1. Device defaults -> Peripheral unused defaults 
+/// 2. "Base" peripherals' defaults -> "Derived" peripherals' defaults 
+/// 3. Peripherals register defaults -> Peripherals' registers
 pub fn peripheral_derivations(
     device: &mut Device,
 ) -> Result<(), DerivationErr> {
@@ -226,7 +233,7 @@ fn new_key_for (peri: &Peripheral) -> &str {
 
 /// Trait that compares the layouts and is true if they are equivalent.
 /// This ignores names, descriptions, and other semantic values
-trait SameLayout {
+pub trait SameLayout {
     fn same_as(&self, other: &Self) -> bool;
 }
 
