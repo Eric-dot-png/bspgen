@@ -5,6 +5,8 @@ use minijinja::{Value,value::Serde};
 use std::path::{Path, PathBuf};
 use anyhow::Result;
 
+mod filters;
+
 use crate::resolve::merge;
 
 pub struct Backend<'a> {
@@ -102,8 +104,8 @@ impl<'a> Backend<'a> {
                     .build()?
             );
 
-            env.add_filter("oneline", oneline);
-            env.add_filter("hex", hex);
+            env.add_filter("oneline", filters::oneline);
+            env.add_filter("hex", filters::hex);
             env.set_loader(path_loader(template_dir));
             Ok( Backend{device, env, template_dir, output_dir, ext} )
         }
@@ -211,15 +213,17 @@ impl<'a> Backend<'a> {
         let template = self.required_template(TEMPLATE)?;
         let merged_peripherals = merge(&self.device.peripherals, debug);
 
-        for (peripheral_name, spec) in &merged_peripherals {
+        for (peripheral_name, (spec, instances)) in &merged_peripherals {
             let out = template.render(context! {
                 license         => &self.device.license_text,
                 device_name     => &self.device.name,
                 peripheral_name => peripheral_name,
-                peripheral      => Value::from(Serde(spec)),
+                spec            => Value::from(Serde(spec)),
+                instances       => Value::from(Serde(instances)),
                 extension       => self.ext,
             })?;
-            let path = self.output_dir.join(format!("{}.{}", peripheral_name, self.ext));
+            let path_str = format!("{}.{}", peripheral_name.to_lowercase(), self.ext);
+            let path = self.output_dir.join(path_str);
             std::fs::write(path, out.as_bytes())?;
         }
 
@@ -238,10 +242,4 @@ impl<'a> Backend<'a> {
     }
 }
 
-fn hex(int: u32) -> String {
-    format!("0x{:X}", int)
-}   
-
-fn oneline(text: &str) -> String {
-    text.trim().replace("\r", "").replace("\n", " ")
-}   
+   
