@@ -13,41 +13,6 @@ shape for an embedded C++ BSP, and `requires` clauses turn misuse such as writin
 `read` field into compile errors. The layering (utility → tags → bitfield →
 register → operations) is easy to follow.
 
-The package has not been exercised yet, though. Several parts cannot compile once
-instantiated, and a few others silently produce wrong addresses or masks. The
-generator's output currently never gets as far as instantiating them, because it
-fails first (see `codegen.md`). Treat everything under "Bugs" as something a first
-real `bsp::read<>/write<>` call will hit.
-
-## Bugs (fix first)
-
-<!-- 2. **Clusters: offset handling fixed, but cluster arrays still do not compile** -->
-<!--    (`cluster.h` + generated cluster structs). -->
-<!--    - Done: the generator emits `: bsp::scope<Parent, Offset>`, no longer double-counts -->
-<!--      the offset, and the `__` prefix is gone (`cluster_<name>`). -->
-<!--    - Not done: `cluster_array_t` declares -->
-<!--      `template <addressable, std::uint32_t> typename Cluster`, but the generated cluster is -->
-<!--      `template <bsp::addressable Parent, std::uint32_t Offset>`. As soon as -->
-<!--      `mcu::dppic<...>` is instantiated, clang rejects `tasks_chg` and `subscribe_chg` with -->
-<!--      `template template argument 'cluster_tasks_chg' is more constrained than template template parameter 'Cluster'`. -->
-<!--      `-fsyntax-only` on `peripherals.h` does not catch it because nothing is instantiated. -->
-<!--    - Fix: relax the parameter to `template <typename, std::uint32_t> typename Cluster`. -->
-<!--      I tried this in a scratch copy and `at<I>` then resolves to a different address per -->
-<!--      element, as intended. -->
-
-<!-- 4. **Masks are computed in `unsigned int`: only half fixed** (`bitfield.h`). -->
-<!--    `kInvMask` is now `static_cast<word>(~kMask)`, which is correct. `kMask` is not: -->
-<!--    `((1u << BitLength) - 1u) << BitOffset` is still computed in `unsigned int`, so a field -->
-<!--    wider than 31 bits in a 64-bit word is wrong or non-constant. -->
-<!--    `bitfield_t<register_t<P, std::uint64_t, ...>, 8, 40, ...>` fails with -->
-<!--    `constexpr variable 'kMask' must be initialized by a constant expression`. -->
-<!--    The full-width case (`~word{0}`) is fine. Compute in `word`: -->
-<!--    ```cpp -->
-<!--    static constexpr word kMask = static_cast<word>( -->
-<!--        (BitLength == bit_sizeof<word> ? ~word{0} : ((word{1} << BitLength) - 1)) << BitOffset); -->
-<!--    ``` -->
-
-
 ## Design feedback
 
 ### The host mock is too weak to test with
@@ -113,12 +78,3 @@ carry that into a `kModifiedWrite` trait and `requires` it away from `rmw`.
   `cluster.h`, `utility.h`, `bitfield.h` individually. Provide a single `bsp/bsp.h`
   umbrella (and have `operations.h` be included by it too, since generated files
   never include it).
-
-## Suggested order of work
-
-1. Fix `value_type` → `write_type`, mask math, `<=` width check (items 1, 3, 4).
-2. Fix cluster offset handling in both `cluster.h` contract and the template (item 2).
-3. Make arrays valid bitfield parents (item 5), and mask in `encode` (item 6).
-4. Add a compile-only test file instantiating `read`/`write`/`rmw` on one real peripheral.
-5. Replace the `bool PcTesting` parameter with a backend policy and a usable mock.
-6. Cleanup: includes, `;`, naming, stale `register.hpp`, unused `instance.h`.
