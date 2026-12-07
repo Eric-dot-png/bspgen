@@ -42,8 +42,6 @@ fn enumeration_for(field: &Value, usage: &str) -> Value {
         })
         .cloned()
         .unwrap_or(Value::UNDEFINED)
-        .get_attr("values")
-        .unwrap_or(Value::UNDEFINED)
 }
 
 pub fn read_enumeration(field: Value) -> Value {
