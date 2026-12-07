@@ -18,7 +18,8 @@ namespace bsp
         std::uint32_t BitOffset,
         std::uint32_t BitLength,
         access Access,
-        bitfield_value_type Enumeration = no_enum
+        bitfield_value_type ReadEnum = no_enum,
+        bitfield_value_type WriteEnum = ReadEnum
     >
     struct bitfield_t : public bitfield_tag
     {
@@ -35,11 +36,14 @@ namespace bsp
 
         using word = Parent::word;
 
-        using value_type = std::conditional_t<
-            std::same_as<Enumeration, no_enum>,
-            typename Parent::word,
-            Enumeration
+        using read_type = std::conditional_t<
+            std::same_as<ReadEnum, no_enum>, typename Parent::word, ReadEnum
         >;
+        
+        using write_type = std::conditional_t<
+            std::same_as<WriteEnum, no_enum>, typename Parent::word, WriteEnum 
+        >;
+
         
         static constexpr std::uint32_t kBitOffset = BitOffset;
         static constexpr std::uint32_t kBitLength = BitLength;
@@ -47,12 +51,12 @@ namespace bsp
         static constexpr word          kMask      = ((1u << BitLength) - 1u) << BitOffset;
         static constexpr word          kInvMask   = ~kMask;
 
-        [[nodiscard]] static word encode(value_type value) noexcept {
+        [[nodiscard]] static word encode(write_type value) noexcept {
             return static_cast<word>(value) << kBitOffset;
         }
 
-        [[nodiscard]] static value_type decode(word register_value) noexcept {
-            return static_cast<value_type>(
+        [[nodiscard]] static read_type decode(word register_value) noexcept {
+            return static_cast<read_type>(
                 (register_value & kMask) >> kBitOffset
             );
         }

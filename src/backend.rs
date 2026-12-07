@@ -3,7 +3,7 @@ use minijinja::{context, path_loader, Environment, ErrorKind, Template};
 use minijinja::syntax::SyntaxConfig;
 use minijinja::{Value,value::Serde};
 use std::path::{Path, PathBuf};
-use anyhow::Result;
+use anyhow::{Context, Result};
 
 mod filters;
 
@@ -106,6 +106,10 @@ impl<'a> Backend<'a> {
 
             env.add_filter("oneline", filters::oneline);
             env.add_filter("hex", filters::hex);
+            env.add_filter("read_enumeration", filters::read_enumeration);
+            env.add_filter("write_enumeration", filters::write_enumeration);
+            env.add_filter("bit_offset", filters::bit_offset);
+            env.add_filter("bit_width", filters::bit_width);
             env.set_loader(path_loader(template_dir));
             Ok( Backend{device, env, template_dir, output_dir, ext} )
         }
@@ -221,10 +225,14 @@ impl<'a> Backend<'a> {
                 spec            => Value::from(Serde(spec)),
                 instances       => Value::from(Serde(instances)),
                 extension       => self.ext,
-            })?;
+            }).with_context(|| format!(
+                "failed to render {} for peripheral \"{}\"", TEMPLATE, peripheral_name
+            ))?;
             let path_str = format!("{}.{}", peripheral_name.to_lowercase(), self.ext);
             let path = self.output_dir.join(path_str);
-            std::fs::write(path, out.as_bytes())?;
+            std::fs::write(&path, out.as_bytes()).with_context(|| format!(
+                "failed to write \"{}\" for peripheral \"{}\"", path.display(), peripheral_name
+            ))?;
         }
 
         if let Some(index) = self.get_template(INDEX_TEMPLATE)? {
@@ -233,7 +241,7 @@ impl<'a> Backend<'a> {
                 device_name => &self.device.name,
                 peripherals => Value::from(Serde(&merged_peripherals)),
                 extension   => self.ext,
-            })?;
+            }).with_context(|| format!("failed to render {}", INDEX_TEMPLATE))?;
             let path = self.output_dir.join(format!("peripherals.{}", self.ext));
             std::fs::write(path, out.as_bytes())?;
             return Ok(true)

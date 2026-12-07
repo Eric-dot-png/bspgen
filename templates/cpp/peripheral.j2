@@ -30,15 +30,52 @@ std::uint {{- size_in_bits -}} _t
 {%- macro DESCRIPTION(string_opt) -%}
 
 {%- if string_opt -%} {{ string_opt | oneline }}
-{%- else          -%} "Not provided"
+{%- else          -%} "No description"
 {%- endif -%}
 
-{#- {{ string_opt }} -#}
-{#- "None" -#}
 {%- endmacro -%}
 
 {%- macro TYPE_OF(register) -%}
 {{ (register | list)[0] }}
+{%- endmacro -%}
+
+{%- macro DEFINE_ENUM(enum) -%}
+{%- if enum.derivedFrom and enum.name != enum.derivedFrom -%}
+using {{ IDENTIFIER(enum.name) }} = {{ IDENTIFIER(enum.derivedFrom) }};
+{%- elif not enum.derivedFrom -%}
+enum class {{ IDENTIFIER(enum.name) }} {
+    {% for value in enum.values %}
+    {{ IDENTIFIER(value.name) }} = {{ value.value }}
+    {{- ", " if not loop.last }} ///< {{ DESCRIPTION(value.description) }}
+    {% endfor %}
+};
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro DEFINE_FIELD_ENUMS(field) -%}
+{%- set name = IDENTIFIER(field.name) -%}
+{%- set readEnum = field | read_enumeration -%}
+{%- set writeEnum = field | write_enumeration -%}
+{%- if readEnum readEnum == writeEnum 
+
+
+{%- endmacro -%}
+
+{%- macro DEFINE_FIELD(parent_name, field) -%}
+{%- set name = field.name -%}
+{%- set offset = (field | bit_offset) | hex -%}
+{%- set width = field | bit_width -%}
+{%- set access = ACCESS(field.access) if field.access else (parent_name + "::kAccess") -%}
+{%- set readEnum = field | read_enumeration -%}
+{%- set writeEnum = field | write_enumeration -%}
+// read: {{ readEnum }}
+// write: {{ writeEnum }}
+
+using {{ name }} = bsp::bitfield_t<
+{{- parent_name }}, {{ offset }}, {{ length }}, {{ access }}
+{{- ", " + (IDENTIFIER(readEnum.name) if readEnum else "bsp::no_enum") }}
+{{- ", " + (IDENTIFIER(writeEnum.name) if writeEnum else "bsp::no_enum") -}} 
+>;
 {%- endmacro -%}
 
 {%- macro DEFINE_REGISTER(parent_name, register) -%}
@@ -49,6 +86,7 @@ std::uint {{- size_in_bits -}} _t
 {%- set word = INTEGER(register.size) -%}
 {%- set access = ACCESS(register.access) -%}
 {%- set resetValue = register.resetValue | hex if register.resetValue is not none else "unspecified" -%}
+{%- set fields = register.fields -%}
 {%- set dim = register.dim -%}
 {%- set bspType = "bsp::register_array_t" if dim else "bsp::register_t" -%}
 
@@ -57,7 +95,16 @@ using {{ name }} = {{ bspType }}<
 {{- parent_name }}, {{ word }}, {{ offset }}, {{ access }}, {{ resetValue }}
 {%- if dim -%}, {{ dim }} {%- endif -%}
 >;
+
+{% if fields %}
+{% for field in fields %}
+{{ DEFINE_FIELD_ENUMS(field) }}
+{{ DEFINE_FIELD(name, field) }}
+{% endfor %}
+{%- endif -%}
+
 {%- endmacro -%}
+
 
 {%- macro DEFINE_CLUSTER(parent_name, cluster) -%}
 {%- set cluster = cluster['cluster'] -%}
