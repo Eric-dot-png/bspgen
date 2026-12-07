@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 use svd_rs::{
-    ClusterInfo, Field, MaybeArray, Peripheral, PeripheralInfo, RegisterCluster, RegisterInfo
+    ClusterInfo, Field, MaybeArray, Peripheral, PeripheralInfo, RegisterCluster, RegisterInfo, RegisterProperties
 };
 
 
@@ -81,13 +81,44 @@ fn derive_into<'a>(
     if child_info.header_struct_name.is_none() {
         child_info.header_struct_name = parent_info.header_struct_name.clone();
     }
-    // default register properties here?
+
     if child_info.registers.is_none() {
         child_info.registers = parent_info.registers.clone();
     }
 
+    derive_default_register_props(
+        &parent.default_register_properties, 
+        &mut child.default_register_properties
+    );
+
     Ok( () )
 }
+
+fn derive_default_register_props(
+    parent: &RegisterProperties,
+    child: &mut RegisterProperties
+) {
+    if child.size.is_none() {
+        child.size = parent.size.clone()
+    }
+
+    if child.access.is_none() {
+        child.access = parent.access.clone()
+    }
+
+    if child.protection.is_none() {
+        child.protection = parent.protection.clone()
+    }   
+
+    if child.reset_value.is_none() {
+        child.reset_value = parent.reset_value.clone()
+    }
+
+    if child.reset_mask.is_none() {
+        child.reset_mask = parent.reset_mask.clone()
+    }
+}
+    
 
 /// Merge a single peripheral into a peripheral table
 fn merge_into<'a>(
@@ -249,7 +280,11 @@ impl SameLayout for PeripheralInfo {
 /// Return the first difference between two peripheral layouts.
 fn layout_diff(left: &PeripheralInfo, right: &PeripheralInfo) -> Option<String> {
     if left.default_register_properties != right.default_register_properties {
-        return Some("default register properties differ".into());
+        return Some(
+            format!("default register properties differ: {:#?} and {:#?}", 
+                    left.default_register_properties, 
+                    right.default_register_properties)
+        );
     }
     match (&left.registers, &right.registers) {
         (Some(xs), Some(ys)) => {
