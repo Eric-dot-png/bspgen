@@ -31,7 +31,7 @@ namespace bsp
     
     template < addressable Parent, register_word Word, std::uint32_t Offset, 
                access Access, Word ResetValue, std::size_t Dim>
-    struct register_array_t 
+    struct register_array_t : public register_array_tag
     {
         /// Address of the first element of the register array
         static constexpr auto kAddress = derived_address_v<Parent, Offset>;
@@ -94,6 +94,4 @@ namespace bsp
             FieldWriteEnum
         >;
     };
-
-
 }
