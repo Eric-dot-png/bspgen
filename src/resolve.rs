@@ -9,7 +9,6 @@ pub fn enums(device: &mut Device) {
 
 fn enums_helper(peri: &mut Peripheral) {
     for register in peri.all_registers_mut() {
-        let rname : String = register.name.clone();
         for field in register.fields_mut() {
             let justone : bool = field.enumerated_values.len() == 1;
             let fname : String = field.name.clone();
@@ -23,7 +22,7 @@ fn enums_helper(peri: &mut Peripheral) {
                         Some(Usage::ReadWrite) => ""
                     };
                     enumeration.name = Some(
-                        format!("{}_{}_{}VALUES", rname, fname, usage_str)
+                        format!("{}_{}VALUES", fname, usage_str)
                     )
                 }
             }

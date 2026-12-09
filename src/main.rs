@@ -2,6 +2,7 @@ mod cli;
 mod backend;
 mod resolve;
 mod naming;
+mod optimizer;
 
 use svd_rs::Device;
 use std::path::PathBuf;
