@@ -9,6 +9,8 @@ use std::path::PathBuf;
 use std::io::Read;
 
 use backend::Backend;
+use optimizer::OptimizationSettings;
+use crate::cli::{OptimizationLevel};
 use crate::naming::NamingConfig;
 
 fn parse_xml(path: PathBuf) -> anyhow::Result<Device> {
@@ -27,6 +29,12 @@ fn parse_xml(path: PathBuf) -> anyhow::Result<Device> {
     svd_parser::parse(xml)
 }
 
+fn settings_for(opt: OptimizationLevel) -> OptimizationSettings {
+    OptimizationSettings {
+        merge_register_fields: opt >= OptimizationLevel::One
+    }
+}
+
 fn main() -> anyhow::Result<()> {
     let args = cli::parse_args();
 
@@ -34,6 +42,7 @@ fn main() -> anyhow::Result<()> {
     if args.debug {
         println!("Parsed device xml/svd file");
     }
+
 
     let naming = args.name_config.map(|v| NamingConfig::load(&v)).transpose()?;
 
@@ -45,13 +54,18 @@ fn main() -> anyhow::Result<()> {
         naming::apply(&name_config, &mut device.peripherals);
     }
     resolve::enums(&mut device);
+    if args.debug {
+        println!("Device naming, derivation, and enums resolved.")
+    }
 
     let templates = cli::resolve_template_dir(&args.templates)?;
+    let opt_settings = settings_for(args.opt);
     let backend = Backend::new(
         &device, 
         &templates, 
         &args.output, 
-        &args.ext
+        &args.ext,
+        &opt_settings,
     )?;
     if args.debug {
         println!("Backend created successfully");

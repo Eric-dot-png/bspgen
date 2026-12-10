@@ -1,13 +1,15 @@
-use svd_rs::{Device};
+use svd_rs::{Device, Peripheral};
 use minijinja::{context, path_loader, Environment, ErrorKind, Template};
 use minijinja::syntax::SyntaxConfig;
 use minijinja::{Value,value::Serde};
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use anyhow::{Context, Result};
 
 mod filters;
 
 use crate::resolve::merge;
+use crate::optimizer::{self, OptimizationSettings};
 
 pub struct Backend<'a> {
     /// device to operate on 
@@ -24,6 +26,9 @@ pub struct Backend<'a> {
 
     /// Output file extension
     pub ext: &'a str,
+
+    /// Optimizations applied to the merged peripherals
+    pub opt: &'a OptimizationSettings,
 }
 
 #[derive(Debug, Clone)]
@@ -74,6 +79,7 @@ impl<'a> Backend<'a> {
         template_dir: &'a PathBuf,
         output_dir: &'a PathBuf,
         ext: &'a str,
+        opt: &'a OptimizationSettings,
     ) -> Result<Self> {
         if !template_dir.try_exists()? || !template_dir.is_dir() {
             Err(Error::DirectoryDNE{
@@ -111,7 +117,7 @@ impl<'a> Backend<'a> {
             env.add_filter("bit_offset", filters::bit_offset);
             env.add_filter("bit_width", filters::bit_width);
             env.set_loader(path_loader(template_dir));
-            Ok( Backend{device, env, template_dir, output_dir, ext} )
+            Ok( Backend{device, env, template_dir, output_dir, ext, opt} )
         }
     }
 
@@ -215,9 +221,24 @@ impl<'a> Backend<'a> {
         const TEMPLATE : &str = "peripheral.j2";
         const INDEX_TEMPLATE : &str = "peripherals.j2";
         let template = self.required_template(TEMPLATE)?;
-        let merged_peripherals = merge(&self.device.peripherals, debug);
+
+        // Merge instances by layout, then optimize each unique layout once.
+        // The specs are cloned so the optimizer can mutate them; instances
+        // stay borrowed from the device.
+        let merged_peripherals: HashMap<String, (Peripheral, Vec<&Peripheral>)> =
+            merge(&self.device.peripherals, debug)
+                .into_iter()
+                .map(|(name, (spec, instances))| {
+                    let mut spec = spec.clone();
+                    if self.opt.merge_register_fields {
+                        optimizer::optimize_peripheral(&mut spec, debug);
+                    }
+                    (name, (spec, instances))
+                })
+                .collect();
 
         for (peripheral_name, (spec, instances)) in &merged_peripherals {
+
             let out = template.render(context! {
                 license         => &self.device.license_text,
                 device_name     => &self.device.name,

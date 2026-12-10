@@ -68,6 +68,7 @@ enum class {{ IDENTIFIER_LOWER(enum.name) }} {
 
 {%- macro DEFINE_FIELD(parent_name, parent_is_array, field) -%}
 {%- set name = IDENTIFIER_LOWER(field.name) -%}
+{%- set description = DESCRIPTION(field.description) -%}
 {%- set offset = (field | bit_offset) | hex -%}
 {%- set width = field | bit_width -%}
 {%- set access = ACCESS(field.access) if field.access else (parent_name + "::kAccess") -%}
@@ -102,7 +103,8 @@ enum class {{ IDENTIFIER_LOWER(enum.name) }} {
 {%- set parent_args = [ parent_name ] if not parent_is_array else [ "Index" ] -%}
 {%- set args = parent_args + std_args + array_args + enum_args -%}
 
-{%- if parent_is_array -%} 
+/// @brief {{ description }} {{ "\n" }}
+{%- if parent_is_array -%}
 template < std::size_t Index > {{ "\n" }}
 {%- endif -%}
 using {{ name }} = {{ bspType }}<{{ args | join(", ") }}>;

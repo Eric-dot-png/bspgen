@@ -1,5 +1,14 @@
-use clap::Parser;
+use clap::{Parser, ValueEnum};
 use std::path::{Path, PathBuf};
+
+#[derive(Copy, Clone, Debug, PartialOrd, PartialEq, Eq, ValueEnum)]
+pub enum OptimizationLevel {
+    #[value(name="0")]
+    Zero,
+
+    #[value(name="1")]
+    One,
+}
 
 /// BSP source code generator 
 #[derive(Parser,Debug)]
@@ -17,6 +26,10 @@ pub struct Args {
     /// precedence over a built-in of the same name.
     #[arg(short, long, default_value="cpp")]
     pub templates: PathBuf,
+
+    /// Optimizer level
+    #[arg(short='O', value_enum, default_value_t=OptimizationLevel::Zero)]
+    pub opt: OptimizationLevel,
 
     /// Output directory
     #[arg(short, long, default_value=".")]
