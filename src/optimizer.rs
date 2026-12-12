@@ -90,7 +90,7 @@ fn register_field_optimization(reg_name: &str, fields: &[Field], debug: bool) ->
         // get the smallest bit offset - that is the start 
         let start_offset = group.iter().map(|x| x.bit_offset()).min().unwrap();
 
-        if let Some(incr) = maybe_incr && incr > f0.bit_width() {
+        if let Some(incr) = maybe_incr && incr >= f0.bit_width() {
             // List of names of the merged fields 
             let merge_desc = format!(
                 "{}\nBspgen: Merged from fields: {}",
