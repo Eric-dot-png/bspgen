@@ -2,9 +2,10 @@
 {{ license }}
 */
 
+#include <cstddef>
 #include <string_view>
 
-namespace bsp 
+namespace mcu 
 {
     /// @brief Cpu name 
     inline constexpr std::string_view kCpuName { "{{name}}" };
@@ -15,9 +16,18 @@ namespace bsp
     /// @brief Cpu Endian-ness 
     inline constexpr std::string_view kCpuEndian { "{{endian}}" };
     
-    /// @brief Does the cpu have an MPU? True if yes, false otherwise
+    /// @brief Does the cpu have an MPU?
     inline constexpr bool kCpuHasMpu { {{mpu | lower}} };
 
-    /// @brief Does this cpu have an FPU? True if yes, false otherwise 
+    /// @brief Does this cpu have an FPU?
     inline constexpr bool kCpuHasFpu { {{fpu | lower}} };
+
+    /// @brief Does the cpu have VTOR present?
+    inline constexpr bool kCpuHasVtor { {{vtor_present | lower}} };
+
+    /// @brief Number of nvic priority bits available
+    inline constexpr std::size_t kCpuNvicBits { {{ num_nvic_bits }} };
+
+    /// @brief Number of interrupts on this cpu 
+    inline constexpr std::size_t kNumberInterrupts { {{num_interrupts}} };
 };

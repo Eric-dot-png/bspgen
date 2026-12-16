@@ -201,12 +201,16 @@ impl<'a> Backend<'a> {
         })?;
 
         let out = template.render(context! {
-            license => &self.device.license_text,
-            name    => &self.device.name,
-            rev     => &cpu.revision,
-            endian  => cpu.endian.as_str(),
-            mpu     => &cpu.mpu_present,
-            fpu     => &cpu.fpu_present
+            license        => &self.device.license_text,
+            device_name    => &self.device.name,
+            name           => &cpu.name,
+            rev            => &cpu.revision,
+            endian         => cpu.endian.as_str(),
+            mpu            => &cpu.mpu_present,
+            fpu            => &cpu.fpu_present,
+            vtor_present   => &cpu.vtor_present,
+            num_nvic_bits  => &cpu.nvic_priority_bits,
+            num_interrupts => &cpu.device_num_interrupts
         })?;
 
         let path = self.output_dir.join(format!("cpu.{}", self.ext));
