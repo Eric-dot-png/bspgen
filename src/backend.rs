@@ -207,9 +207,12 @@ impl<'a> Backend<'a> {
             field_name: "cpu"
         })?;
 
+        let exceptions = arch::core_exceptions(cpu)?;
+
         let out = template.render(context! {
             license        => &self.device.license_text,
             device_name    => &self.device.name,
+            core_exceptions => Value::from(Serde(&exceptions)),
             name           => &cpu.name,
             rev            => &cpu.revision,
             endian         => cpu.endian.as_str(),
@@ -221,6 +224,31 @@ impl<'a> Backend<'a> {
         })?;
 
         let path = self.output_dir.join(format!("cpu.{}", self.ext));
+        std::fs::write(path, out.as_bytes())?;
+        Ok(true)
+    }
+
+    /// Renders the optional `interrupts.j2` with the core exceptions of the
+    /// cpu and the interrupts declared by the svd.
+    pub fn render_interrupts(&self) -> anyhow::Result<bool> {
+        const TEMPLATE : &str = "interrupts.j2";
+        let Some(template) = self.get_template(TEMPLATE)? else {
+            return Ok(false)
+        };
+        let cpu = self.device.cpu.as_ref().ok_or(Error::NoReqData{
+            obj_name: "device",
+            field_name: "cpu"
+        })?;
+
+        let out = template.render(context! {
+            license         => &self.device.license_text,
+            device_name     => &self.device.name,
+            extension       => self.ext,
+            core_exceptions => Value::from(Serde(arch::core_exceptions(cpu)?)),
+            interrupts      => Value::from(Serde(arch::device_interrupts(self.device)?)),
+        })?;
+
+        let path = self.output_dir.join(format!("interrupts.{}", self.ext));
         std::fs::write(path, out.as_bytes())?;
         Ok(true)
     }

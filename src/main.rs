@@ -86,6 +86,11 @@ fn main() -> anyhow::Result<()> {
         println!("Warning: cpu info template not rendered")
     }
 
+    let rendered = backend.render_interrupts()?;
+    if !rendered && args.debug {
+        println!("Warning: interrupts template not rendered")
+    }
+
     let rendered_extra = backend.render_peripherals(args.debug && args.verbose)?;
     if args.debug {
         if !rendered_extra {
