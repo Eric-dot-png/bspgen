@@ -6,6 +6,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use anyhow::{Context, Result};
 
+mod arch;
 mod filters;
 
 use crate::resolve::merge;
@@ -48,6 +49,9 @@ pub enum Error {
     OutputInTemplates{
         output: PathBuf,
         templates: PathBuf
+    },
+    UnsupportedCpu{
+        name: String
     }
 }
 
@@ -65,6 +69,9 @@ impl std::fmt::Display for Error {
             },
             Self::OutputInTemplates { output, templates } => {
                 write!(f, "output directory \"{}\" must not be inside template directory \"{}\"", output.display(), templates.display())
+            },
+            Self::UnsupportedCpu { name } => {
+                write!(f, "Cpu of type {} is not supported.", name)
             }
         }
     }
