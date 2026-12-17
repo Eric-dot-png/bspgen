@@ -2,35 +2,55 @@ OPT ?= -O1
 DEBUG_FLAGS ?= -d
 CARGO_FLAGS ?=
 
-all: nrf54lm20a_app rp2350 rt1064
+SVD_DIR := svds
+NAMING_DIR := naming_configs
 
-nrf54lm20a_app:
-	cargo run -- svds/nrf54lm20a_app.svd -e h -t cpp -n naming_configs/nrf54lm20a.yaml $(DEBUG_FLAGS) -o outputs/nrf54 $(OPT)
-	clang++ -std=c++23 -Wall -Wextra -Wpedantic -fsyntax-only -x c++-header outputs/nrf54/peripherals.h
+SVD_FILES := $(wildcard $(SVD_DIR)/*.svd)
+TARGETS := $(basename $(notdir $(SVD_FILES)))
+DOC_TARGETS := $(addsuffix _docs,$(TARGETS))
 
-rp2350:
-	cargo run -- svds/rp2350.svd -e h -t cpp $(DEBUG_FLAGS) -o outputs/rp2350 $(OPT)
-	clang++ -std=c++23 -Wall -Wextra -Wpedantic -fsyntax-only -x c++-header outputs/rp2350/peripherals.h
+# Per-target naming config overrides for svds whose name differs from their config,
+# e.g. nrf54lm20a_app_NAMING := $(NAMING_DIR)/nrf54lm20a.yaml
+nrf54lm20a_app_NAMING := $(NAMING_DIR)/nrf54lm20a.yaml
 
-rt1064:
-	cargo run -- svds/rt1064.svd -e h -t cpp $(DEBUG_FLAGS) -o outputs/rt1064 $(OPT)
-	clang++ -std=c++23 -Wall -Wextra -Wpedantic -fsyntax-only -x c++-header outputs/rt1064/peripherals.h
+# Use <svd name>.yaml from the naming config folder if present, unless overridden above
+naming_for = $(or $($(1)_NAMING),$(wildcard $(NAMING_DIR)/$(1).yaml))
+naming_arg = $(if $(call naming_for,$(1)),-n $(call naming_for,$(1)))
 
-docs: nrf54_docs rp2350_docs rt1064_docs
+# Without a real sh on PATH (e.g. plain PowerShell) make falls back to cmd.exe,
+# which has no `mkdir -p` or `rm -rf`. A found sh has a path in $(SHELL), "sh.exe" alone means not found.
+ifeq ($(OS)$(findstring /,$(SHELL)),Windows_NT)
+winpath = $(subst /,\,$(1))
+mkdir_p = if not exist $(call winpath,$(1)) mkdir $(call winpath,$(1))
+rm_rf = if exist $(call winpath,$(1)) rmdir /s /q $(call winpath,$(1))
+else
+mkdir_p = mkdir -p $(1)
+rm_rf = rm -rf $(1)
+endif
 
-nrf54_docs:
-	cargo run -- svds/nrf54lm20a_application.svd -e md -t markdown -n naming_configs/nrf54lm20a.yaml $(DEBUG_FLAGS) -o outputs/nrf54_md -O0
+CLEAN_TARGETS := $(addprefix clean_,$(TARGETS))
 
-rp2350_docs:
-	cargo run -- svds/rp2350.svd -e md -t markdown $(DEBUG_FLAGS) -o outputs/rp2350_md -O0
+.PHONY: all docs clean $(TARGETS) $(DOC_TARGETS) $(CLEAN_TARGETS)
 
-rt1064_docs:
-	cargo run -- svds/rt1064.svd -e md -t markdown $(DEBUG_FLAGS) -o outputs/rt1064_md -O0
+all: $(TARGETS)
 
-clean:
-	rm -r outputs/nrf54/*
-	rm -r outputs/rp2350/*
-	rm -r outputs/rt1064/*
-	rm -r outputs/nrf54_md/*
-	rm -r outputs/rp2350_md/*
-	rm -r outputs/rt1064_md/*
+docs: $(DOC_TARGETS)
+
+define SVD_RULES
+$(1):
+	$(call mkdir_p,outputs/$(1))
+	cargo run -- $(SVD_DIR)/$(1).svd -e h -t cpp $(call naming_arg,$(1)) $$(DEBUG_FLAGS) -o outputs/$(1) $$(OPT)
+	clang++ -std=c++23 -Wall -Wextra -Wpedantic -fsyntax-only -x c++-header outputs/$(1)/peripherals.h
+
+$(1)_docs:
+	$(call mkdir_p,outputs/$(1)_md)
+	cargo run -- $(SVD_DIR)/$(1).svd -e md -t markdown $(call naming_arg,$(1)) $$(DEBUG_FLAGS) -o outputs/$(1)_md -O0
+
+clean_$(1):
+	$$(call rm_rf,outputs/$(1))
+	$$(call rm_rf,outputs/$(1)_md)
+endef
+
+$(foreach t,$(TARGETS),$(eval $(call SVD_RULES,$(t))))
+
+clean: $(CLEAN_TARGETS)
