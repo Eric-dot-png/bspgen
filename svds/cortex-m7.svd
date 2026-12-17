@@ -1,0 +1,2668 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Arm Cortex-M7 core peripherals (Private Peripheral Bus), SVD 1.3.
+Source: Arm Cortex-M7 Devices Generic User Guide, ARM DUI 0646C (ID121118), r1p2, chapter 4.
+Registers whose reset value is "Unknown" or implementation defined carry resetMask 0x00000000.
+-->
+<device schemaVersion="1.3" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:noNamespaceSchemaLocation="CMSIS-SVD.xsd">
+    <vendor>Arm</vendor>
+    <name>CortexM7</name>
+    <version>r1p2</version>
+    <description>Arm Cortex-M7 core peripherals as documented in the Cortex-M7 Devices Generic User Guide (DUI 0646C)</description>
+    <addressUnitBits>8</addressUnitBits>
+    <width>32</width>
+    <size>32</size>
+    <access>read-write</access>
+    <resetValue>0x00000000</resetValue>
+    <resetMask>0xFFFFFFFF</resetMask>
+    <cpu>
+        <name>CM7</name>
+        <revision>r1p2</revision>
+        <endian>little</endian>
+        <mpuPresent>1</mpuPresent>
+        <fpuPresent>1</fpuPresent>
+        <fpuDP>1</fpuDP>
+        <icachePresent>1</icachePresent>
+        <dcachePresent>1</dcachePresent>
+        <itcmPresent>1</itcmPresent>
+        <dtcmPresent>1</dtcmPresent>
+        <vtorPresent>1</vtorPresent>
+        <nvicPrioBits>3</nvicPrioBits>
+        <vendorSystickConfig>0</vendorSystickConfig>
+    </cpu>
+    <peripherals>
+        <peripheral>
+            <name>SCnSCB</name>
+            <description>System Control Space, auxiliary control (Table 4-12)</description>
+            <baseAddress>0xE000E000</baseAddress>
+            <addressBlock><offset>0</offset><size>0x20</size><usage>registers</usage></addressBlock>
+            <registers>
+                <register>
+                    <name>ACTLR</name>
+                    <description>Auxiliary Control Register</description>
+                    <addressOffset>0x8</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>DISFOLD</name>
+                            <description>Disable folding (guide lists only 0 = normal operation)</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NORMAL</name><description>Normal operation</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>FPEXCODIS</name>
+                            <description>Disables FPU exception outputs</description>
+                            <bitOffset>10</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NORMAL</name><description>Normal operation</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DISABLED</name><description>FPU exception outputs are disabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DISRAMODE</name>
+                            <description>Disables dynamic read allocate mode for Write-Back Write-Allocate memory regions</description>
+                            <bitOffset>11</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NORMAL</name><description>Normal operation</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DYNAMIC_DISABLED</name><description>Dynamic disabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DISITMATBFLUSH</name>
+                            <description>Disables ITM and DWT ATB flush. This bit is always 1 and therefore RO/WI.</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>read-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>ITM and DWT ATB flush disabled. AFVALID is ignored and AFREADY is held HIGH</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DISBTACREAD</name>
+                            <description>Disable BTAC read</description>
+                            <bitOffset>13</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NORMAL</name><description>Normal operation</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>STATIC_ONLY</name><description>BTAC is not used and only static branch prediction can occur</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DISBTACALLOC</name>
+                            <description>Disable BTAC allocation</description>
+                            <bitOffset>14</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NORMAL</name><description>Normal operation</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>NO_ALLOC</name><description>No new entries are allocated in the Branch Target Address Cache, but existing entries can be updated</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DISCRITAXIRUR</name>
+                            <description>Disables critical AXI Read-Under-Read</description>
+                            <bitOffset>15</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NORMAL</name><description>Normal operation</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DISABLED</name><description>AXI read to Strongly-Ordered or Device memory, or LDREX to Shareable memory, is not put on AXI if there are outstanding reads on AXI</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DISDI</name>
+                            <description>Disable dual-issue. 0 = normal operation. 1 = nothing can be dual-issued when this instruction type is in channel 0. Bit 20: VFP; 19: Integer MAC and MUL; 18: Loads to PC; 17: Indirect branches, but not loads to PC; 16: Direct branches</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>5</bitWidth>
+                        </field>
+                        <field>
+                            <name>DISISSCH1</name>
+                            <description>Disable issue in channel 1. 0 = normal operation. 1 = instruction type might not be issued in channel 1. Bit 25: VFP; 24: Integer MAC and MUL; 23: Loads to PC; 22: Indirect branches, but not loads to PC; 21: Direct branches</description>
+                            <bitOffset>21</bitOffset>
+                            <bitWidth>5</bitWidth>
+                        </field>
+                        <field>
+                            <name>DISDYNADD</name>
+                            <description>Disables dynamic allocation of ADD and SUB instructions</description>
+                            <bitOffset>26</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NORMAL</name><description>Normal operation. Some ADD and SUB instructions are resolved in EX1</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DISABLED</name><description>All ADD and SUB instructions are resolved in EX2</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DISCRITAXIRUW</name>
+                            <description>Disable critical AXI read-under-write</description>
+                            <bitOffset>27</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NORMAL</name><description>Normal operation. Backwards compatible with r0</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DISABLED</name><description>AXI reads to DEV/SO memory and exclusive reads to Shareable memory are not initiated on the AXIM AR channel until all outstanding stores on AXI are complete</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DISFPUISSOPT</name>
+                            <description>Guide lists only 0 = normal operation</description>
+                            <bitOffset>28</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NORMAL</name><description>Normal operation</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+            </registers>
+        </peripheral>
+        <peripheral>
+            <name>SysTick</name>
+            <description>System timer, SysTick (Table 4-33)</description>
+            <baseAddress>0xE000E010</baseAddress>
+            <addressBlock><offset>0</offset><size>0x10</size><usage>registers</usage></addressBlock>
+            <registers>
+                <register>
+                    <name>CSR</name>
+                    <description>SYST_CSR: SysTick Control and Status Register</description>
+                    <addressOffset>0x0</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000004</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>ENABLE</name>
+                            <description>Enables the counter</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>Counter disabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>Counter enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>TICKINT</name>
+                            <description>Enables SysTick exception request</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_EXCEPTION</name><description>Counting down to zero does not assert the SysTick exception request</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>EXCEPTION</name><description>Counting down to zero asserts the SysTick exception request</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>CLKSOURCE</name>
+                            <description>Indicates the clock source</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>EXTERNAL</name><description>External clock</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>PROCESSOR</name><description>Processor clock</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>COUNTFLAG</name>
+                            <description>Returns 1 if timer counted to 0 since last time this was read</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>read-only</access>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>RVR</name>
+                    <description>SYST_RVR: SysTick Reload Value Register</description>
+                    <addressOffset>0x4</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>RELOAD</name>
+                            <description>Value to load into the SYST_CVR register when the counter is enabled and when it reaches 0</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>24</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CVR</name>
+                    <description>SYST_CVR: SysTick Current Value Register</description>
+                    <addressOffset>0x8</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>CURRENT</name>
+                            <description>Reads return the current value of the SysTick counter. A write of any value clears the field to 0, and also clears the SYST_CSR COUNTFLAG bit to 0</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>24</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CALIB</name>
+                    <description>SYST_CALIB: SysTick Calibration Value Register (optional)</description>
+                    <addressOffset>0xC</addressOffset>
+                    <size>32</size>
+                    <access>read-only</access>
+                    <resetValue>0xC0000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>TENMS</name>
+                            <description>Reload value for 10ms (100Hz) timing, subject to system clock skew errors. If the value reads as zero, the calibration value is not known</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>24</bitWidth>
+                        </field>
+                        <field>
+                            <name>SKEW</name>
+                            <description>Indicates whether the TENMS value is exact</description>
+                            <bitOffset>30</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>EXACT</name><description>TENMS value is exact</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>INEXACT</name><description>TENMS value is inexact, or not given</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>NOREF</name>
+                            <description>Indicates whether the device provides a reference clock to the processor</description>
+                            <bitOffset>31</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>REF_PROVIDED</name><description>Reference clock provided</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>NO_REF</name><description>No reference clock provided</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+            </registers>
+        </peripheral>
+        <peripheral>
+            <name>NVIC</name>
+            <description>Nested Vectored Interrupt Controller (Table 4-2). Number of implemented registers is implementation defined; the maximum (240 interrupts) is described.</description>
+            <baseAddress>0xE000E100</baseAddress>
+            <addressBlock><offset>0</offset><size>0xE04</size><usage>registers</usage></addressBlock>
+            <registers>
+                <register>
+                    <dim>8</dim>
+                    <dimIncrement>0x4</dimIncrement>
+                    <name>ISER[%s]</name>
+                    <description>NVIC_ISER0-NVIC_ISER7: Interrupt Set-enable Registers</description>
+                    <addressOffset>0x0</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>SETENA</name>
+                            <description>Interrupt set-enable bits. Write: 0 no effect, 1 enable interrupt. Read: 0 interrupt disabled, 1 interrupt enabled</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <dim>8</dim>
+                    <dimIncrement>0x4</dimIncrement>
+                    <name>ICER[%s]</name>
+                    <description>NVIC_ICER0-NVIC_ICER7: Interrupt Clear-enable Registers</description>
+                    <addressOffset>0x80</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>CLRENA</name>
+                            <description>Interrupt clear-enable bits. Write: 0 no effect, 1 disable interrupt. Read: 0 interrupt disabled, 1 interrupt enabled</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <dim>8</dim>
+                    <dimIncrement>0x4</dimIncrement>
+                    <name>ISPR[%s]</name>
+                    <description>NVIC_ISPR0-NVIC_ISPR7: Interrupt Set-pending Registers</description>
+                    <addressOffset>0x100</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>SETPEND</name>
+                            <description>Interrupt set-pending bits. Write: 0 no effect, 1 changes interrupt state to pending. Read: 0 not pending, 1 pending</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <dim>8</dim>
+                    <dimIncrement>0x4</dimIncrement>
+                    <name>ICPR[%s]</name>
+                    <description>NVIC_ICPR0-NVIC_ICPR7: Interrupt Clear-pending Registers</description>
+                    <addressOffset>0x180</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>CLRPEND</name>
+                            <description>Interrupt clear-pending bits. Write: 0 no effect, 1 removes pending state. Read: 0 not pending, 1 pending</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <dim>8</dim>
+                    <dimIncrement>0x4</dimIncrement>
+                    <name>IABR[%s]</name>
+                    <description>NVIC_IABR0-NVIC_IABR7: Interrupt Active Bit Registers</description>
+                    <addressOffset>0x200</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>ACTIVE</name>
+                            <description>Interrupt active flags: 0 not active, 1 active. A bit reads as one if the interrupt is active or active and pending</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <dim>60</dim>
+                    <dimIncrement>0x4</dimIncrement>
+                    <name>IPR[%s]</name>
+                    <description>NVIC_IPR0-NVIC_IPR59: Interrupt Priority Registers (byte-accessible). Only bits [7:n] of each priority field are implemented.</description>
+                    <addressOffset>0x300</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>PRI0</name>
+                            <description>Priority, byte offset 0 (interrupt 4n)</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                        <field>
+                            <name>PRI1</name>
+                            <description>Priority, byte offset 1 (interrupt 4n+1)</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                        <field>
+                            <name>PRI2</name>
+                            <description>Priority, byte offset 2 (interrupt 4n+2)</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                        <field>
+                            <name>PRI3</name>
+                            <description>Priority, byte offset 3 (interrupt 4n+3)</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>STIR</name>
+                    <description>Software Trigger Interrupt Register (at 0xE000EF00)</description>
+                    <addressOffset>0xE00</addressOffset>
+                    <size>32</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>INTID</name>
+                            <description>Interrupt ID of the interrupt to trigger, in the range 0-239. For example, a value of 0x03 specifies interrupt IRQ3</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>9</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+            </registers>
+        </peripheral>
+        <peripheral>
+            <name>SCB</name>
+            <description>System Control Block (Table 4-12), processor features (Table 4-39) and CPACR (Table 4-58)</description>
+            <baseAddress>0xE000ED00</baseAddress>
+            <addressBlock><offset>0</offset><size>0x8C</size><usage>registers</usage></addressBlock>
+            <registers>
+                <register>
+                    <name>CPUID</name>
+                    <description>CPUID Base Register</description>
+                    <addressOffset>0x0</addressOffset>
+                    <size>32</size>
+                    <access>read-only</access>
+                    <resetValue>0x411FC272</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>Revision</name>
+                            <description>Revision number, the p value in the rnpn product revision identifier</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>4</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>PATCH0</name><description>Patch 0</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>PATCH1</name><description>Patch 1</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>PartNo</name>
+                            <description>Part number of the processor</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>12</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>CORTEX_M7</name><description>Cortex-M7</description><value>3111</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>Constant</name>
+                            <description>Reads as 0xF</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>4</bitWidth>
+                        </field>
+                        <field>
+                            <name>Variant</name>
+                            <description>Variant number, the r value in the rnpn product revision identifier</description>
+                            <bitOffset>20</bitOffset>
+                            <bitWidth>4</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>REVISION0</name><description>Revision 0</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>REVISION1</name><description>Revision 1</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>Implementer</name>
+                            <description>Implementer code</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>8</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>ARM</name><description>Arm</description><value>65</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>ICSR</name>
+                    <description>Interrupt Control and State Register</description>
+                    <addressOffset>0x4</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>VECTACTIVE</name>
+                            <description>Contains the active exception number: 0 = Thread mode, nonzero = exception number of the currently active exception</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>9</bitWidth>
+                            <access>read-only</access>
+                        </field>
+                        <field>
+                            <name>RETTOBASE</name>
+                            <description>Indicates whether there are preempted active exceptions</description>
+                            <bitOffset>11</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>read-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>PREEMPTED_ACTIVE</name><description>There are preempted active exceptions to execute</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>NONE_PREEMPTED</name><description>There are no active exceptions, or the currently-executing exception is the only active exception</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>VECTPENDING</name>
+                            <description>Exception number of the highest priority pending enabled exception: 0 = no pending exceptions</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>9</bitWidth>
+                            <access>read-only</access>
+                        </field>
+                        <field>
+                            <name>ISRPENDING</name>
+                            <description>Interrupt pending flag, excluding NMI and Faults</description>
+                            <bitOffset>22</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>read-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_PENDING</name><description>Interrupt not pending</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>PENDING</name><description>Interrupt pending</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>PENDSTCLR</name>
+                            <description>SysTick exception clear-pending bit. Write 1 removes the pending state. Read value is Unknown</description>
+                            <bitOffset>25</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                        <field>
+                            <name>PENDSTSET</name>
+                            <description>SysTick exception set-pending bit. Write 1 changes SysTick exception state to pending. Read: 1 = pending</description>
+                            <bitOffset>26</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>PENDSVCLR</name>
+                            <description>PendSV clear-pending bit. Write 1 removes the pending state from the PendSV exception</description>
+                            <bitOffset>27</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                        <field>
+                            <name>PENDSVSET</name>
+                            <description>PendSV set-pending bit. Write 1 changes PendSV exception state to pending. Read: 1 = pending</description>
+                            <bitOffset>28</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>NMIPENDSET</name>
+                            <description>NMI set-pending bit. Write 1 changes NMI exception state to pending. Read: 1 = pending</description>
+                            <bitOffset>31</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>VTOR</name>
+                    <description>Vector Table Offset Register</description>
+                    <addressOffset>0x8</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>TBLOFF</name>
+                            <description>Vector table base offset field. Contains bits[29:7] of the offset of the table base from the bottom of the memory map. The lower bit in the TBLOFF field is implementation defined</description>
+                            <bitOffset>7</bitOffset>
+                            <bitWidth>25</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>AIRCR</name>
+                    <description>Application Interrupt and Reset Control Register. To write, VECTKEY must be 0x5FA, otherwise the write is ignored</description>
+                    <addressOffset>0xC</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0xFA050000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>VECTRESET</name>
+                            <description>Reserved for Debug use. Reads as 0. Must write 0</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                        <field>
+                            <name>VECTCLRACTIVE</name>
+                            <description>Reserved for Debug use. Reads as 0. Must write 0</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                        <field>
+                            <name>SYSRESETREQ</name>
+                            <description>System reset request bit (implementation defined). Reads as 0</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>write-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_REQUEST</name><description>No system reset request</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>REQUEST</name><description>Asserts a signal to request a system reset</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>PRIGROUP</name>
+                            <description>Interrupt priority grouping field. Determines the split of group priority from subpriority</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>GROUP_7_1</name><description>bxxxxxxx.y: group priority [7:1], subpriority [0]</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>GROUP_6_2</name><description>bxxxxxx.yy: group priority [7:2], subpriority [1:0]</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>GROUP_5_3</name><description>bxxxxx.yyy: group priority [7:3], subpriority [2:0]</description><value>2</value></enumeratedValue>
+                                <enumeratedValue><name>GROUP_4_4</name><description>bxxxx.yyyy: group priority [7:4], subpriority [3:0]</description><value>3</value></enumeratedValue>
+                                <enumeratedValue><name>GROUP_3_5</name><description>bxxx.yyyyy: group priority [7:5], subpriority [4:0]</description><value>4</value></enumeratedValue>
+                                <enumeratedValue><name>GROUP_2_6</name><description>bxx.yyyyyy: group priority [7:6], subpriority [5:0]</description><value>5</value></enumeratedValue>
+                                <enumeratedValue><name>GROUP_1_7</name><description>bx.yyyyyyy: group priority [7], subpriority [6:0]</description><value>6</value></enumeratedValue>
+                                <enumeratedValue><name>GROUP_0_8</name><description>b.yyyyyyyy: no group priority, subpriority [7:0]</description><value>7</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>ENDIANNESS</name>
+                            <description>Data endianness bit setting (implementation defined)</description>
+                            <bitOffset>15</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>read-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>LITTLE</name><description>Little-endian</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>BIG</name><description>Big-endian</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>VECTKEY</name>
+                            <description>Register key. On read (VECTKEYSTAT) reads as 0xFA05. On write (VECTKEY) write 0x5FA, otherwise the write is ignored</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>16</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>SCR</name>
+                    <description>System Control Register</description>
+                    <addressOffset>0x10</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>SLEEPONEXIT</name>
+                            <description>Indicates sleep-on-exit when returning from Handler mode to Thread mode</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_SLEEP</name><description>Do not sleep when returning to Thread mode</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>SLEEP</name><description>Enter sleep, or deep sleep, on return from an ISR</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>SLEEPDEEP</name>
+                            <description>Controls whether the processor uses sleep or deep sleep as its low power mode</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>SLEEP</name><description>Sleep</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DEEP_SLEEP</name><description>Deep sleep</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>SEVONPEND</name>
+                            <description>Send Event on Pending bit</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>ENABLED_ONLY</name><description>Only enabled interrupts or events can wakeup the processor, disabled interrupts are excluded</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ALL</name><description>Enabled events and all interrupts, including disabled interrupts, can wakeup the processor</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CCR</name>
+                    <description>Configuration and Control Register</description>
+                    <addressOffset>0x14</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000200</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>NONBASETHRDENA</name>
+                            <description>Indicates how the processor enters Thread mode</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_EXCEPTION_ACTIVE</name><description>Processor can enter Thread mode only when no exception is active</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ANY_LEVEL</name><description>Processor can enter Thread mode from any level under the control of an EXC_RETURN value</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>USERSETMPEND</name>
+                            <description>Enables unprivileged software access to the STIR</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLE</name><description>Disable</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLE</name><description>Enable</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>UNALIGN_TRP</name>
+                            <description>Enables unaligned access traps</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_TRAP</name><description>Do not trap unaligned halfword and word accesses</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>TRAP</name><description>Trap unaligned halfword and word accesses</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DIV_0_TRP</name>
+                            <description>Enables faulting or halting when the processor executes an SDIV or UDIV instruction with a divisor of 0</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_TRAP</name><description>Do not trap divide by 0</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>TRAP</name><description>Trap divide by 0</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>BFHFNMIGN</name>
+                            <description>Enables handlers with priority -1 or -2 to ignore data BusFaults caused by load and store instructions</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>LOCKUP</name><description>Data bus faults caused by load and store instructions cause a lock-up</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>IGNORE</name><description>Handlers running at priority -1 and -2 ignore data bus faults caused by load and store instructions</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>STKALIGN</name>
+                            <description>Always reads-as-one. Indicates stack alignment on exception entry is 8-byte aligned</description>
+                            <bitOffset>9</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>read-only</access>
+                        </field>
+                        <field>
+                            <name>DC</name>
+                            <description>Enables L1 data cache (optional)</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>L1 data cache disabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>L1 data cache enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>IC</name>
+                            <description>Enables L1 instruction cache (optional)</description>
+                            <bitOffset>17</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>L1 instruction cache disabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>L1 instruction cache enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>BP</name>
+                            <description>Always reads-as-one. Indicates branch prediction is enabled</description>
+                            <bitOffset>18</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>read-only</access>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>SHPR1</name>
+                    <description>System Handler Priority Register 1 (byte accessible)</description>
+                    <addressOffset>0x18</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>PRI_4</name>
+                            <description>Priority of system handler 4, MemManage</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                        <field>
+                            <name>PRI_5</name>
+                            <description>Priority of system handler 5, BusFault</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                        <field>
+                            <name>PRI_6</name>
+                            <description>Priority of system handler 6, UsageFault</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>SHPR2</name>
+                    <description>System Handler Priority Register 2 (byte accessible)</description>
+                    <addressOffset>0x1C</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>PRI_11</name>
+                            <description>Priority of system handler 11, SVCall</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>SHPR3</name>
+                    <description>System Handler Priority Register 3 (byte accessible)</description>
+                    <addressOffset>0x20</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>PRI_14</name>
+                            <description>Priority of system handler 14, PendSV</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                        <field>
+                            <name>PRI_15</name>
+                            <description>Priority of system handler 15, SysTick exception</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>SHCSR</name>
+                    <description>System Handler Control and State Register</description>
+                    <addressOffset>0x24</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>MEMFAULTACT</name>
+                            <description>MemManage exception active bit</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>BUSFAULTACT</name>
+                            <description>BusFault exception active bit</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>USGFAULTACT</name>
+                            <description>UsageFault exception active bit</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>SVCALLACT</name>
+                            <description>SVCall active bit</description>
+                            <bitOffset>7</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>MONITORACT</name>
+                            <description>Debug monitor active bit</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>PENDSVACT</name>
+                            <description>PendSV exception active bit</description>
+                            <bitOffset>10</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>SYSTICKACT</name>
+                            <description>SysTick exception active bit</description>
+                            <bitOffset>11</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>USGFAULTPENDED</name>
+                            <description>UsageFault exception pending bit</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>MEMFAULTPENDED</name>
+                            <description>MemManage exception pending bit</description>
+                            <bitOffset>13</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>BUSFAULTPENDED</name>
+                            <description>BusFault exception pending bit</description>
+                            <bitOffset>14</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>SVCALLPENDED</name>
+                            <description>SVCall pending bit</description>
+                            <bitOffset>15</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>MEMFAULTENA</name>
+                            <description>MemManage enable bit, set to 1 to enable</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>BUSFAULTENA</name>
+                            <description>BusFault enable bit, set to 1 to enable</description>
+                            <bitOffset>17</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>USGFAULTENA</name>
+                            <description>UsageFault enable bit, set to 1 to enable</description>
+                            <bitOffset>18</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CFSR</name>
+                    <description>Configurable Fault Status Register: MMFSR [7:0] (byte at 0xE000ED28), BFSR [15:8] (byte at 0xE000ED29), UFSR [31:16] (halfword at 0xE000ED2A). Bits are sticky; write 1 to clear</description>
+                    <addressOffset>0x28</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>IACCVIOL</name>
+                            <description>MMFSR: Instruction access violation flag</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>DACCVIOL</name>
+                            <description>MMFSR: Data access violation flag</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>MUNSTKERR</name>
+                            <description>MMFSR: MemManage fault on unstacking for a return from exception</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>MSTKERR</name>
+                            <description>MMFSR: MemManage fault on stacking for exception entry</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>MLSPERR</name>
+                            <description>MMFSR: MemManage fault during floating-point lazy state preservation (optional)</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>MMARVALID</name>
+                            <description>MMFSR: MemManage Fault Address Register (MMFAR) valid flag</description>
+                            <bitOffset>7</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>IBUSERR</name>
+                            <description>BFSR: Instruction bus error</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>PRECISERR</name>
+                            <description>BFSR: Precise data bus error</description>
+                            <bitOffset>9</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>IMPRECISERR</name>
+                            <description>BFSR: Imprecise data bus error</description>
+                            <bitOffset>10</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>UNSTKERR</name>
+                            <description>BFSR: BusFault on unstacking for a return from exception</description>
+                            <bitOffset>11</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>STKERR</name>
+                            <description>BFSR: BusFault on stacking for exception entry</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>LSPERR</name>
+                            <description>BFSR: Bus fault during floating-point lazy state preservation (optional)</description>
+                            <bitOffset>13</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>BFARVALID</name>
+                            <description>BFSR: BusFault Address Register (BFAR) valid flag</description>
+                            <bitOffset>15</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>UNDEFINSTR</name>
+                            <description>UFSR: Undefined instruction UsageFault</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>INVSTATE</name>
+                            <description>UFSR: Invalid state UsageFault</description>
+                            <bitOffset>17</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>INVPC</name>
+                            <description>UFSR: Invalid PC load UsageFault, caused by an invalid PC load by EXC_RETURN</description>
+                            <bitOffset>18</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>NOCP</name>
+                            <description>UFSR: No coprocessor UsageFault</description>
+                            <bitOffset>19</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>UNALIGNED</name>
+                            <description>UFSR: Unaligned access UsageFault</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>DIVBYZERO</name>
+                            <description>UFSR: Divide by zero UsageFault</description>
+                            <bitOffset>25</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>HFSR</name>
+                    <description>HardFault Status Register (read, write 1 to clear)</description>
+                    <addressOffset>0x2C</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>VECTTBL</name>
+                            <description>Indicates a BusFault on a vector table read during exception processing</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>FORCED</name>
+                            <description>Indicates a forced hard fault, generated by escalation of a fault with configurable priority that cannot be handled</description>
+                            <bitOffset>30</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                        <field>
+                            <name>DEBUGEVT</name>
+                            <description>Reserved for Debug use. When writing to the register you must write 1 to this bit, otherwise behavior is UNPREDICTABLE</description>
+                            <bitOffset>31</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <modifiedWriteValues>oneToClear</modifiedWriteValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>MMFAR</name>
+                    <description>MemManage Fault Address Register</description>
+                    <addressOffset>0x34</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>ADDRESS</name>
+                            <description>When the MMARVALID bit of the MMFSR is set to 1, holds the address of the location that generated the MemManage fault</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>BFAR</name>
+                    <description>BusFault Address Register</description>
+                    <addressOffset>0x38</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>ADDRESS</name>
+                            <description>When the BFARVALID bit of the BFSR is set to 1, holds the address of the location that generated the BusFault</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CLIDR</name>
+                    <description>Cache Level ID Register (optional)</description>
+                    <addressOffset>0x78</addressOffset>
+                    <size>32</size>
+                    <access>read-only</access>
+                    <resetValue>0x09000003</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>CL1_ICACHE</name>
+                            <description>CL1 instruction cache</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_ICACHE</name><description>No instruction cache is implemented</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ICACHE</name><description>An instruction cache is implemented</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>CL1_DCACHE</name>
+                            <description>CL1 data cache</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_DCACHE</name><description>No data cache is implemented</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DCACHE</name><description>Data cache is implemented</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>CL2</name>
+                            <description>Cache type at level 2: 0b000 = no cache</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_CACHE</name><description>No cache at CL 2</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>CL3</name>
+                            <description>Cache type at level 3: 0b000 = no cache</description>
+                            <bitOffset>6</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_CACHE</name><description>No cache at CL 3</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>CL4</name>
+                            <description>Cache type at level 4: 0b000 = no cache</description>
+                            <bitOffset>9</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_CACHE</name><description>No cache at CL 4</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>CL5</name>
+                            <description>Cache type at level 5: 0b000 = no cache</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_CACHE</name><description>No cache at CL 5</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>CL6</name>
+                            <description>Cache type at level 6: 0b000 = no cache</description>
+                            <bitOffset>15</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_CACHE</name><description>No cache at CL 6</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>CL7</name>
+                            <description>Cache type at level 7: 0b000 = no cache</description>
+                            <bitOffset>18</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_CACHE</name><description>No cache at CL 7</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>LoUIS</name>
+                            <description>Level of Unification Inner Shareable: RAZ</description>
+                            <bitOffset>21</bitOffset>
+                            <bitWidth>3</bitWidth>
+                        </field>
+                        <field>
+                            <name>LoC</name>
+                            <description>Level of Coherency</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>LEVEL1</name><description>Level 1, if neither instruction nor data cache is implemented</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>LEVEL2</name><description>Level 2, if either cache is implemented</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>LoU</name>
+                            <description>Level of Unification</description>
+                            <bitOffset>27</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>LEVEL1</name><description>Level 1, if neither instruction nor data cache is implemented</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>LEVEL2</name><description>Level 2, if either cache is implemented</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CTR</name>
+                    <description>Cache Type Register (optional)</description>
+                    <addressOffset>0x7C</addressOffset>
+                    <size>32</size>
+                    <access>read-only</access>
+                    <resetValue>0x8303C003</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>IminLine</name>
+                            <description>Smallest cache line of all the instruction caches under the control of the processor</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>4</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>WORDS8</name><description>8 words for the Cortex-M7 processor</description><value>3</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DMinLine</name>
+                            <description>Smallest cache line of all the data and unified caches under the core control</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>4</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>WORDS8</name><description>8 words for the Cortex-M7 processor</description><value>3</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>ERG</name>
+                            <description>Exclusives Reservation Granule</description>
+                            <bitOffset>20</bitOffset>
+                            <bitWidth>4</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>ENTIRE_RANGE</name><description>The local monitor does not hold any physical address; the exclusive reservation granule is the entire memory address range</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>CWG</name>
+                            <description>Cache Writeback Granule</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>4</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>WORDS8</name><description>8 word granularity for the Cortex-M7 processor</description><value>3</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>Format</name>
+                            <description>Register format</description>
+                            <bitOffset>29</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>ARMV7</name><description>Armv7 register format</description><value>4</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CCSIDR</name>
+                    <description>Cache Size ID Register (optional). Identifies the configuration of the cache selected by CSSELR</description>
+                    <addressOffset>0x80</addressOffset>
+                    <size>32</size>
+                    <access>read-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>LineSize</name>
+                            <description>Number of words in each cache line, encoded as log2(words) - 2</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>3</bitWidth>
+                        </field>
+                        <field>
+                            <name>Associativity</name>
+                            <description>Number of ways - 1</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>10</bitWidth>
+                        </field>
+                        <field>
+                            <name>NumSets</name>
+                            <description>Number of sets - 1</description>
+                            <bitOffset>13</bitOffset>
+                            <bitWidth>15</bitWidth>
+                        </field>
+                        <field>
+                            <name>WA</name>
+                            <description>Write allocation support available</description>
+                            <bitOffset>28</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>RA</name>
+                            <description>Read allocation support available</description>
+                            <bitOffset>29</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>WB</name>
+                            <description>Write-Back support available</description>
+                            <bitOffset>30</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>WT</name>
+                            <description>Write-Through support available</description>
+                            <bitOffset>31</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CSSELR</name>
+                    <description>Cache Size Selection Register (optional)</description>
+                    <addressOffset>0x84</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>InD</name>
+                            <description>Selects instruction or data cache</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DATA</name><description>Data cache</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>INSTRUCTION</name><description>Instruction cache</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>Level</name>
+                            <description>Identifies the cache level selected. Read only, writes are ignored</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <access>read-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>LEVEL1</name><description>Level 1 cache</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CPACR</name>
+                    <description>Coprocessor Access Control Register</description>
+                    <addressOffset>0x88</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>CP10</name>
+                            <description>Access privileges for coprocessor 10</description>
+                            <bitOffset>20</bitOffset>
+                            <bitWidth>2</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DENIED</name><description>Access denied. Any attempted access generates a NOCP UsageFault</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>PRIVILEGED</name><description>Privileged access only. An unprivileged access generates a NOCP fault</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>FULL</name><description>Full access</description><value>3</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>CP11</name>
+                            <description>Access privileges for coprocessor 11</description>
+                            <bitOffset>22</bitOffset>
+                            <bitWidth>2</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DENIED</name><description>Access denied. Any attempted access generates a NOCP UsageFault</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>PRIVILEGED</name><description>Privileged access only. An unprivileged access generates a NOCP fault</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>FULL</name><description>Full access</description><value>3</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+            </registers>
+        </peripheral>
+        <peripheral>
+            <name>MPU</name>
+            <description>Optional Memory Protection Unit (Table 4-48)</description>
+            <baseAddress>0xE000ED90</baseAddress>
+            <addressBlock><offset>0</offset><size>0x2C</size><usage>registers</usage></addressBlock>
+            <registers>
+                <register>
+                    <name>TYPE</name>
+                    <description>MPU_TYPE: MPU Type Register</description>
+                    <addressOffset>0x0</addressOffset>
+                    <size>32</size>
+                    <access>read-only</access>
+                    <resetValue>0x00000800</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>SEPARATE</name>
+                            <description>Indicates support for unified or separate instruction and data memory maps</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>UNIFIED</name><description>Unified</description><value>0</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>DREGION</name>
+                            <description>Number of supported MPU data regions</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>8</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>REGIONS8</name><description>8 MPU regions</description><value>8</value></enumeratedValue>
+                                <enumeratedValue><name>REGIONS16</name><description>16 MPU regions</description><value>16</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>IREGION</name>
+                            <description>Number of supported MPU instruction regions. Always contains 0x00</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CTRL</name>
+                    <description>MPU_CTRL: MPU Control Register</description>
+                    <addressOffset>0x4</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>ENABLE</name>
+                            <description>Enables the MPU</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>MPU disabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>MPU enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>HFNMIENA</name>
+                            <description>Enables the operation of MPU during hard fault, NMI, and FAULTMASK handlers</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>MPU is disabled during hard fault, NMI, and FAULTMASK handlers, regardless of the value of the ENABLE bit</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>The MPU is enabled during hard fault, NMI, and FAULTMASK handlers</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>PRIVDEFENA</name>
+                            <description>Enables privileged software access to the default memory map</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>If the MPU is enabled, disables use of the default memory map</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>If the MPU is enabled, enables use of the default memory map as a background region for privileged software accesses</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>RNR</name>
+                    <description>MPU_RNR: MPU Region Number Register</description>
+                    <addressOffset>0x8</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>REGION</name>
+                            <description>Indicates the MPU region referenced by the MPU_RBAR and MPU_RASR registers (0-7 or 0-15)</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>RBAR</name>
+                    <description>MPU_RBAR: MPU Region Base Address Register</description>
+                    <addressOffset>0xC</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>REGION</name>
+                            <description>MPU region field. On writes see VALID; on reads returns the current region number, as specified by the RNR</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>4</bitWidth>
+                        </field>
+                        <field>
+                            <name>VALID</name>
+                            <description>MPU Region Number valid bit. Write 0: MPU_RNR not changed. Write 1: updates MPU_RNR to the value of the REGION field. Always reads as zero</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>write-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_VALID</name><description>MPU_RNR not changed</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>VALID</name><description>Update MPU_RNR to the value of the REGION field</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>ADDR</name>
+                            <description>Region base address field, bits[31:N] with N = Log2(region size in bytes)</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>27</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>RASR</name>
+                    <description>MPU_RASR: MPU Region Attribute and Size Register (unknown apart from ENABLE, which is reset to 0)</description>
+                    <addressOffset>0x10</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000001</resetMask>
+                    <fields>
+                        <field>
+                            <name>ENABLE</name>
+                            <description>Region enable bit</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>SIZE</name>
+                            <description>Size of the MPU protection region: region size in bytes = 2^(SIZE+1). Minimum permitted value is 4 (32B)</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>5</bitWidth>
+                        </field>
+                        <field>
+                            <name>SRD</name>
+                            <description>Subregion disable bits. 0 = corresponding sub-region enabled, 1 = disabled</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                        <field>
+                            <name>B</name>
+                            <description>Memory access attribute B, see Table 4-55</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>C</name>
+                            <description>Memory access attribute C, see Table 4-55</description>
+                            <bitOffset>17</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>S</name>
+                            <description>Shareable bit, see Table 4-55</description>
+                            <bitOffset>18</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TEX</name>
+                            <description>Memory access attribute TEX, see Table 4-55</description>
+                            <bitOffset>19</bitOffset>
+                            <bitWidth>3</bitWidth>
+                        </field>
+                        <field>
+                            <name>AP</name>
+                            <description>Access permission field</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_ACCESS</name><description>Privileged: no access; unprivileged: no access</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RW</name><description>Privileged: RW; unprivileged: no access</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RW_UNPRIV_RO</name><description>Privileged: RW; unprivileged: RO</description><value>2</value></enumeratedValue>
+                                <enumeratedValue><name>FULL_ACCESS</name><description>Privileged: RW; unprivileged: RW</description><value>3</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RO</name><description>Privileged: RO; unprivileged: no access</description><value>5</value></enumeratedValue>
+                                <enumeratedValue><name>RO</name><description>Privileged: RO; unprivileged: RO</description><value>6</value></enumeratedValue>
+                                <enumeratedValue><name>RO_ALT</name><description>Privileged: RO; unprivileged: RO</description><value>7</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>XN</name>
+                            <description>Instruction access disable bit</description>
+                            <bitOffset>28</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>ENABLED</name><description>Instruction fetches enabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DISABLED</name><description>Instruction fetches disabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>RBAR_A1</name>
+                    <description>MPU_RBAR_A1: Alias of RBAR</description>
+                    <addressOffset>0x14</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>REGION</name>
+                            <description>MPU region field. On writes see VALID; on reads returns the current region number, as specified by the RNR</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>4</bitWidth>
+                        </field>
+                        <field>
+                            <name>VALID</name>
+                            <description>MPU Region Number valid bit. Write 0: MPU_RNR not changed. Write 1: updates MPU_RNR to the value of the REGION field. Always reads as zero</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>write-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_VALID</name><description>MPU_RNR not changed</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>VALID</name><description>Update MPU_RNR to the value of the REGION field</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>ADDR</name>
+                            <description>Region base address field, bits[31:N] with N = Log2(region size in bytes)</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>27</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>RASR_A1</name>
+                    <description>MPU_RASR_A1: Alias of RASR (unknown apart from ENABLE, which is reset to 0)</description>
+                    <addressOffset>0x18</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000001</resetMask>
+                    <fields>
+                        <field>
+                            <name>ENABLE</name>
+                            <description>Region enable bit</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>SIZE</name>
+                            <description>Size of the MPU protection region: region size in bytes = 2^(SIZE+1). Minimum permitted value is 4 (32B)</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>5</bitWidth>
+                        </field>
+                        <field>
+                            <name>SRD</name>
+                            <description>Subregion disable bits. 0 = corresponding sub-region enabled, 1 = disabled</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                        <field>
+                            <name>B</name>
+                            <description>Memory access attribute B, see Table 4-55</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>C</name>
+                            <description>Memory access attribute C, see Table 4-55</description>
+                            <bitOffset>17</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>S</name>
+                            <description>Shareable bit, see Table 4-55</description>
+                            <bitOffset>18</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TEX</name>
+                            <description>Memory access attribute TEX, see Table 4-55</description>
+                            <bitOffset>19</bitOffset>
+                            <bitWidth>3</bitWidth>
+                        </field>
+                        <field>
+                            <name>AP</name>
+                            <description>Access permission field</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_ACCESS</name><description>Privileged: no access; unprivileged: no access</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RW</name><description>Privileged: RW; unprivileged: no access</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RW_UNPRIV_RO</name><description>Privileged: RW; unprivileged: RO</description><value>2</value></enumeratedValue>
+                                <enumeratedValue><name>FULL_ACCESS</name><description>Privileged: RW; unprivileged: RW</description><value>3</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RO</name><description>Privileged: RO; unprivileged: no access</description><value>5</value></enumeratedValue>
+                                <enumeratedValue><name>RO</name><description>Privileged: RO; unprivileged: RO</description><value>6</value></enumeratedValue>
+                                <enumeratedValue><name>RO_ALT</name><description>Privileged: RO; unprivileged: RO</description><value>7</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>XN</name>
+                            <description>Instruction access disable bit</description>
+                            <bitOffset>28</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>ENABLED</name><description>Instruction fetches enabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DISABLED</name><description>Instruction fetches disabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>RBAR_A2</name>
+                    <description>MPU_RBAR_A2: Alias of RBAR</description>
+                    <addressOffset>0x1C</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>REGION</name>
+                            <description>MPU region field. On writes see VALID; on reads returns the current region number, as specified by the RNR</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>4</bitWidth>
+                        </field>
+                        <field>
+                            <name>VALID</name>
+                            <description>MPU Region Number valid bit. Write 0: MPU_RNR not changed. Write 1: updates MPU_RNR to the value of the REGION field. Always reads as zero</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>write-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_VALID</name><description>MPU_RNR not changed</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>VALID</name><description>Update MPU_RNR to the value of the REGION field</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>ADDR</name>
+                            <description>Region base address field, bits[31:N] with N = Log2(region size in bytes)</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>27</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>RASR_A2</name>
+                    <description>MPU_RASR_A2: Alias of RASR (unknown apart from ENABLE, which is reset to 0)</description>
+                    <addressOffset>0x20</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000001</resetMask>
+                    <fields>
+                        <field>
+                            <name>ENABLE</name>
+                            <description>Region enable bit</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>SIZE</name>
+                            <description>Size of the MPU protection region: region size in bytes = 2^(SIZE+1). Minimum permitted value is 4 (32B)</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>5</bitWidth>
+                        </field>
+                        <field>
+                            <name>SRD</name>
+                            <description>Subregion disable bits. 0 = corresponding sub-region enabled, 1 = disabled</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                        <field>
+                            <name>B</name>
+                            <description>Memory access attribute B, see Table 4-55</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>C</name>
+                            <description>Memory access attribute C, see Table 4-55</description>
+                            <bitOffset>17</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>S</name>
+                            <description>Shareable bit, see Table 4-55</description>
+                            <bitOffset>18</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TEX</name>
+                            <description>Memory access attribute TEX, see Table 4-55</description>
+                            <bitOffset>19</bitOffset>
+                            <bitWidth>3</bitWidth>
+                        </field>
+                        <field>
+                            <name>AP</name>
+                            <description>Access permission field</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_ACCESS</name><description>Privileged: no access; unprivileged: no access</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RW</name><description>Privileged: RW; unprivileged: no access</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RW_UNPRIV_RO</name><description>Privileged: RW; unprivileged: RO</description><value>2</value></enumeratedValue>
+                                <enumeratedValue><name>FULL_ACCESS</name><description>Privileged: RW; unprivileged: RW</description><value>3</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RO</name><description>Privileged: RO; unprivileged: no access</description><value>5</value></enumeratedValue>
+                                <enumeratedValue><name>RO</name><description>Privileged: RO; unprivileged: RO</description><value>6</value></enumeratedValue>
+                                <enumeratedValue><name>RO_ALT</name><description>Privileged: RO; unprivileged: RO</description><value>7</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>XN</name>
+                            <description>Instruction access disable bit</description>
+                            <bitOffset>28</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>ENABLED</name><description>Instruction fetches enabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DISABLED</name><description>Instruction fetches disabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>RBAR_A3</name>
+                    <description>MPU_RBAR_A3: Alias of RBAR</description>
+                    <addressOffset>0x24</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>REGION</name>
+                            <description>MPU region field. On writes see VALID; on reads returns the current region number, as specified by the RNR</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>4</bitWidth>
+                        </field>
+                        <field>
+                            <name>VALID</name>
+                            <description>MPU Region Number valid bit. Write 0: MPU_RNR not changed. Write 1: updates MPU_RNR to the value of the REGION field. Always reads as zero</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <access>write-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_VALID</name><description>MPU_RNR not changed</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>VALID</name><description>Update MPU_RNR to the value of the REGION field</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>ADDR</name>
+                            <description>Region base address field, bits[31:N] with N = Log2(region size in bytes)</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>27</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>RASR_A3</name>
+                    <description>MPU_RASR_A3: Alias of RASR (unknown apart from ENABLE, which is reset to 0)</description>
+                    <addressOffset>0x28</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000001</resetMask>
+                    <fields>
+                        <field>
+                            <name>ENABLE</name>
+                            <description>Region enable bit</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>SIZE</name>
+                            <description>Size of the MPU protection region: region size in bytes = 2^(SIZE+1). Minimum permitted value is 4 (32B)</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>5</bitWidth>
+                        </field>
+                        <field>
+                            <name>SRD</name>
+                            <description>Subregion disable bits. 0 = corresponding sub-region enabled, 1 = disabled</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>8</bitWidth>
+                        </field>
+                        <field>
+                            <name>B</name>
+                            <description>Memory access attribute B, see Table 4-55</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>C</name>
+                            <description>Memory access attribute C, see Table 4-55</description>
+                            <bitOffset>17</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>S</name>
+                            <description>Shareable bit, see Table 4-55</description>
+                            <bitOffset>18</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TEX</name>
+                            <description>Memory access attribute TEX, see Table 4-55</description>
+                            <bitOffset>19</bitOffset>
+                            <bitWidth>3</bitWidth>
+                        </field>
+                        <field>
+                            <name>AP</name>
+                            <description>Access permission field</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NO_ACCESS</name><description>Privileged: no access; unprivileged: no access</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RW</name><description>Privileged: RW; unprivileged: no access</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RW_UNPRIV_RO</name><description>Privileged: RW; unprivileged: RO</description><value>2</value></enumeratedValue>
+                                <enumeratedValue><name>FULL_ACCESS</name><description>Privileged: RW; unprivileged: RW</description><value>3</value></enumeratedValue>
+                                <enumeratedValue><name>PRIV_RO</name><description>Privileged: RO; unprivileged: no access</description><value>5</value></enumeratedValue>
+                                <enumeratedValue><name>RO</name><description>Privileged: RO; unprivileged: RO</description><value>6</value></enumeratedValue>
+                                <enumeratedValue><name>RO_ALT</name><description>Privileged: RO; unprivileged: RO</description><value>7</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>XN</name>
+                            <description>Instruction access disable bit</description>
+                            <bitOffset>28</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>ENABLED</name><description>Instruction fetches enabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DISABLED</name><description>Instruction fetches disabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+            </registers>
+        </peripheral>
+        <peripheral>
+            <name>FPU</name>
+            <description>Floating Point Unit system registers (Table 4-58). CPACR is in SCB; FPSCR is not memory-mapped.</description>
+            <baseAddress>0xE000EF30</baseAddress>
+            <addressBlock><offset>0</offset><size>0x10</size><usage>registers</usage></addressBlock>
+            <registers>
+                <register>
+                    <name>FPCCR</name>
+                    <description>Floating-point Context Control Register</description>
+                    <addressOffset>0x4</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0xC0000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>LSPACT</name>
+                            <description>Lazy state preservation active</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_ACTIVE</name><description>Lazy state preservation is not active</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ACTIVE</name><description>Lazy state preservation is active. Floating-point stack frame has been allocated but saving state to it has been deferred</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>USER</name>
+                            <description>Privilege level was user when the floating-point stack frame was allocated</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_USER</name><description>Privilege level was not user</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>USER</name><description>Privilege level was user</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>THREAD</name>
+                            <description>Mode was Thread Mode when the floating-point stack frame was allocated</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_THREAD</name><description>Mode was not Thread Mode</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>THREAD</name><description>Mode was Thread Mode</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>HFRDY</name>
+                            <description>Priority permitted setting the HardFault handler to the pending state when the floating-point stack frame was allocated</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_PERMITTED</name><description>Priority did not permit setting the HardFault handler to the pending state</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>PERMITTED</name><description>Priority permitted setting the HardFault handler to the pending state</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>MMRDY</name>
+                            <description>MemManage enabled and priority permitted setting the MemManage handler to the pending state when the floating-point stack frame was allocated</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_READY</name><description>MemManage is disabled or priority did not permit setting the MemManage handler to the pending state</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>READY</name><description>MemManage is enabled and priority permitted setting the MemManage handler to the pending state</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>BFRDY</name>
+                            <description>BusFault enabled and priority permitted setting the BusFault handler to the pending state when the floating-point stack frame was allocated</description>
+                            <bitOffset>6</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_READY</name><description>BusFault is disabled or priority did not permit setting the BusFault handler to the pending state</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>READY</name><description>BusFault is enabled and priority permitted setting the BusFault handler to the pending state</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>MONRDY</name>
+                            <description>DebugMonitor enabled and priority permitted setting MON_PEND when the floating-point stack frame was allocated</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NOT_READY</name><description>DebugMonitor is disabled or priority did not permit setting MON_PEND</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>READY</name><description>DebugMonitor is enabled and priority permits setting MON_PEND</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>LSPEN</name>
+                            <description>Enables automatic lazy state preservation for floating-point context</description>
+                            <bitOffset>30</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>Disable automatic lazy state preservation</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>Enable automatic lazy state preservation</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>ASPEN</name>
+                            <description>Enables CONTROL.FPCA setting on execution of a floating-point instruction, resulting in automatic hardware state preservation and restoration on exception entry and exit</description>
+                            <bitOffset>31</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>Disable CONTROL.FPCA setting on execution of a floating-point instruction</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>Enable CONTROL.FPCA setting on execution of a floating-point instruction</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>FPCAR</name>
+                    <description>Floating-point Context Address Register</description>
+                    <addressOffset>0x8</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>ADDRESS</name>
+                            <description>The location of the unpopulated floating-point register space allocated on an exception stack frame</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>29</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>FPDSCR</name>
+                    <description>Floating-point Default Status Control Register</description>
+                    <addressOffset>0xC</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>RMode</name>
+                            <description>Default value for FPSCR.RMode</description>
+                            <bitOffset>22</bitOffset>
+                            <bitWidth>2</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>RN</name><description>Round to Nearest (RN) mode</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>RP</name><description>Round towards Plus Infinity (RP) mode</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>RM</name><description>Round towards Minus Infinity (RM) mode</description><value>2</value></enumeratedValue>
+                                <enumeratedValue><name>RZ</name><description>Round towards Zero (RZ) mode</description><value>3</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>FZ</name>
+                            <description>Default value for FPSCR.FZ</description>
+                            <bitOffset>24</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>DN</name>
+                            <description>Default value for FPSCR.DN</description>
+                            <bitOffset>25</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>AHP</name>
+                            <description>Default value for FPSCR.AHP</description>
+                            <bitOffset>26</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+            </registers>
+        </peripheral>
+        <peripheral>
+            <name>CACHE_MAINT</name>
+            <description>Cache maintenance operations (Table 4-64). All registers are write-only; reads return 0. BPIALL (0xE000EF78) is not implemented.</description>
+            <baseAddress>0xE000EF50</baseAddress>
+            <addressBlock><offset>0</offset><size>0x28</size><usage>registers</usage></addressBlock>
+            <registers>
+                <register>
+                    <name>ICIALLU</name>
+                    <description>Instruction cache invalidate all to the Point of Unification (PoU). Write data is ignored</description>
+                    <addressOffset>0x0</addressOffset>
+                    <size>32</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                </register>
+                <register>
+                    <name>ICIMVAU</name>
+                    <description>Instruction cache invalidate by address to the PoU</description>
+                    <addressOffset>0x8</addressOffset>
+                    <size>32</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>MVA</name>
+                            <description>MVA of requested operation</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>27</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>DCIMVAC</name>
+                    <description>Data cache invalidate by address to the Point of Coherency (PoC)</description>
+                    <addressOffset>0xC</addressOffset>
+                    <size>32</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>MVA</name>
+                            <description>MVA of requested operation</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>27</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>DCISW</name>
+                    <description>Data cache invalidate by set/way</description>
+                    <addressOffset>0x10</addressOffset>
+                    <size>32</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>Set</name>
+                            <description>Set/index that operation applies to</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>9</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                        <field>
+                            <name>Way</name>
+                            <description>Way that operation applies to. For the data cache, values 0, 1, 2 and 3 are supported</description>
+                            <bitOffset>30</bitOffset>
+                            <bitWidth>2</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>DCCMVAU</name>
+                    <description>Data cache clean by address to the PoU</description>
+                    <addressOffset>0x14</addressOffset>
+                    <size>32</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>MVA</name>
+                            <description>MVA of requested operation</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>27</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>DCCMVAC</name>
+                    <description>Data cache clean by address to the PoC</description>
+                    <addressOffset>0x18</addressOffset>
+                    <size>32</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>MVA</name>
+                            <description>MVA of requested operation</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>27</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>DCCSW</name>
+                    <description>Data cache clean by set/way</description>
+                    <addressOffset>0x1C</addressOffset>
+                    <size>32</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>Set</name>
+                            <description>Set/index that operation applies to</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>9</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                        <field>
+                            <name>Way</name>
+                            <description>Way that operation applies to. For the data cache, values 0, 1, 2 and 3 are supported</description>
+                            <bitOffset>30</bitOffset>
+                            <bitWidth>2</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>DCCIMVAC</name>
+                    <description>Data cache clean and invalidate by address to the PoC</description>
+                    <addressOffset>0x20</addressOffset>
+                    <size>32</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>MVA</name>
+                            <description>MVA of requested operation</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>27</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>DCCISW</name>
+                    <description>Data cache clean and invalidate by set/way</description>
+                    <addressOffset>0x24</addressOffset>
+                    <size>32</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>Set</name>
+                            <description>Set/index that operation applies to</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>9</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                        <field>
+                            <name>Way</name>
+                            <description>Way that operation applies to. For the data cache, values 0, 1, 2 and 3 are supported</description>
+                            <bitOffset>30</bitOffset>
+                            <bitWidth>2</bitWidth>
+                            <access>write-only</access>
+                        </field>
+                    </fields>
+                </register>
+            </registers>
+        </peripheral>
+        <peripheral>
+            <name>ACCESS_CTRL</name>
+            <description>Access control registers (Table 4-68)</description>
+            <baseAddress>0xE000EF90</baseAddress>
+            <addressBlock><offset>0</offset><size>0x1C</size><usage>registers</usage></addressBlock>
+            <registers>
+                <register>
+                    <name>ITCMCR</name>
+                    <description>Instruction Tightly-Coupled Memory Control Register (reset value implementation defined)</description>
+                    <addressOffset>0x0</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>EN</name>
+                            <description>TCM enable. When a TCM is disabled all accesses are made to the AXI master</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>TCM disabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>TCM enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>RMW</name>
+                            <description>Read-Modify-Write (RMW) enable. All sub-chunk writes to a given TCM use a RMW sequence</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>RMW disabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>RMW enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>RETEN</name>
+                            <description>Retry phase enable. When enabled the processor guarantees to honor the retry output on the corresponding TCM interface</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>Retry phase disabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>Retry phase enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>SZ</name>
+                            <description>TCM size. Indicates the size of the relevant TCM</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>4</bitWidth>
+                            <access>read-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NONE</name><description>No TCM implemented</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>KB4</name><description>4KB</description><value>3</value></enumeratedValue>
+                                <enumeratedValue><name>KB8</name><description>8KB</description><value>4</value></enumeratedValue>
+                                <enumeratedValue><name>KB16</name><description>16KB</description><value>5</value></enumeratedValue>
+                                <enumeratedValue><name>KB32</name><description>32KB</description><value>6</value></enumeratedValue>
+                                <enumeratedValue><name>KB64</name><description>64KB</description><value>7</value></enumeratedValue>
+                                <enumeratedValue><name>KB128</name><description>128KB</description><value>8</value></enumeratedValue>
+                                <enumeratedValue><name>KB256</name><description>256KB</description><value>9</value></enumeratedValue>
+                                <enumeratedValue><name>KB512</name><description>512KB</description><value>10</value></enumeratedValue>
+                                <enumeratedValue><name>MB1</name><description>1MB</description><value>11</value></enumeratedValue>
+                                <enumeratedValue><name>MB2</name><description>2MB</description><value>12</value></enumeratedValue>
+                                <enumeratedValue><name>MB4</name><description>4MB</description><value>13</value></enumeratedValue>
+                                <enumeratedValue><name>MB8</name><description>8MB</description><value>14</value></enumeratedValue>
+                                <enumeratedValue><name>MB16</name><description>16MB</description><value>15</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>DTCMCR</name>
+                    <description>Data Tightly-Coupled Memory Control Register (reset value implementation defined)</description>
+                    <addressOffset>0x4</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>EN</name>
+                            <description>TCM enable. When a TCM is disabled all accesses are made to the AXI master</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>TCM disabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>TCM enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>RMW</name>
+                            <description>Read-Modify-Write (RMW) enable. All sub-chunk writes to a given TCM use a RMW sequence</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>RMW disabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>RMW enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>RETEN</name>
+                            <description>Retry phase enable. When enabled the processor guarantees to honor the retry output on the corresponding TCM interface</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>Retry phase disabled</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>Retry phase enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>SZ</name>
+                            <description>TCM size. Indicates the size of the relevant TCM</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>4</bitWidth>
+                            <access>read-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NONE</name><description>No TCM implemented</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>KB4</name><description>4KB</description><value>3</value></enumeratedValue>
+                                <enumeratedValue><name>KB8</name><description>8KB</description><value>4</value></enumeratedValue>
+                                <enumeratedValue><name>KB16</name><description>16KB</description><value>5</value></enumeratedValue>
+                                <enumeratedValue><name>KB32</name><description>32KB</description><value>6</value></enumeratedValue>
+                                <enumeratedValue><name>KB64</name><description>64KB</description><value>7</value></enumeratedValue>
+                                <enumeratedValue><name>KB128</name><description>128KB</description><value>8</value></enumeratedValue>
+                                <enumeratedValue><name>KB256</name><description>256KB</description><value>9</value></enumeratedValue>
+                                <enumeratedValue><name>KB512</name><description>512KB</description><value>10</value></enumeratedValue>
+                                <enumeratedValue><name>MB1</name><description>1MB</description><value>11</value></enumeratedValue>
+                                <enumeratedValue><name>MB2</name><description>2MB</description><value>12</value></enumeratedValue>
+                                <enumeratedValue><name>MB4</name><description>4MB</description><value>13</value></enumeratedValue>
+                                <enumeratedValue><name>MB8</name><description>8MB</description><value>14</value></enumeratedValue>
+                                <enumeratedValue><name>MB16</name><description>16MB</description><value>15</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>AHBPCR</name>
+                    <description>AHBP Control Register (optional; reset value implementation defined)</description>
+                    <addressOffset>0x8</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>EN</name>
+                            <description>AHBP enable</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>AHBP disabled. When disabled all accesses are made to the AXI master</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>AHBP enabled</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>SZ</name>
+                            <description>AHBP size</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>3</bitWidth>
+                            <access>read-only</access>
+                            <enumeratedValues>
+                                <enumeratedValue><name>MB64</name><description>64MB</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>MB128</name><description>128MB</description><value>2</value></enumeratedValue>
+                                <enumeratedValue><name>MB256</name><description>256MB</description><value>3</value></enumeratedValue>
+                                <enumeratedValue><name>MB512</name><description>512MB</description><value>4</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CACR</name>
+                    <description>L1 Cache Control Register (optional; reset value implementation and configuration dependent: 0x00000000 if cache ECC is configured, 0x00000002 if not)</description>
+                    <addressOffset>0xC</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0x00000000</resetMask>
+                    <fields>
+                        <field>
+                            <name>SIWT</name>
+                            <description>Shared cacheable-is-WT for data cache. Enables cache coherency usage</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>NON_CACHEABLE</name><description>Normal Cacheable Shareable locations are treated as being Non-cacheable</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>WRITE_THROUGH</name><description>Normal Cacheable Shareable locations are treated as Write-Through</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>ECCDIS</name>
+                            <description>Enables ECC in the instruction and data cache</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>ENABLED</name><description>Enables ECC in the instruction and data cache</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>DISABLED</name><description>Disables ECC in the instruction and data cache</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>FORCEWT</name>
+                            <description>Enables Force Write-Through in the data cache</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>DISABLED</name><description>Disables Force Write-Through</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>ENABLED</name><description>Enables Force Write-Through. All Cacheable memory regions are treated as Write-Through</description><value>1</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>AHBSCR</name>
+                    <description>AHB Slave Control Register (optional)</description>
+                    <addressOffset>0x10</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000800</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>CTL</name>
+                            <description>AHBS prioritization control</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>2</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>AHBS_DEMOTED</name><description>AHBS access priority demoted (reset value)</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>SOFTWARE_DEMOTED</name><description>Software access priority demoted</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>THRESHOLD</name><description>AHBS access priority demoted by initializing the fairness counter to INITCOUNT when the software execution priority is higher than or equal to the threshold level in TPRI; otherwise the counter is initialized with 1 (round-robin)</description><value>2</value></enumeratedValue>
+                                <enumeratedValue><name>AHBSPRI</name><description>AHBSPRI signal has control of access priority</description><value>3</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                        <field>
+                            <name>TPRI</name>
+                            <description>Threshold execution priority for AHBS traffic demotion. 0b0xxxxxxx: priority is TPRI[7:0] (same as NVIC encodings); 0b11111111: priority of -1; 0b11111110: priority of -2</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>9</bitWidth>
+                        </field>
+                        <field>
+                            <name>INITCOUNT</name>
+                            <description>Fairness counter initialization value. Must not be set to 0b00. The reset value is 0b01</description>
+                            <bitOffset>11</bitOffset>
+                            <bitWidth>5</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>ABFSR</name>
+                    <description>Auxiliary Bus Fault Status Register. ABFSR[4:0] remain valid until cleared by writing to the ABFSR with any value</description>
+                    <addressOffset>0x18</addressOffset>
+                    <size>32</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <resetMask>0xFFFFFFFF</resetMask>
+                    <fields>
+                        <field>
+                            <name>ITCM</name>
+                            <description>Asynchronous fault on ITCM interface (might not be present)</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>DTCM</name>
+                            <description>Asynchronous fault on DTCM interface (might not be present)</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>AHBP</name>
+                            <description>Asynchronous fault on AHBP interface (might not be present)</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>AXIM</name>
+                            <description>Asynchronous fault on AXIM interface (might not be present)</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>EPPB</name>
+                            <description>Asynchronous fault on EPPB interface (might not be present)</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>AXIMTYPE</name>
+                            <description>Type of fault on the AXIM interface. Only valid when AXIM is 1</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>2</bitWidth>
+                            <enumeratedValues>
+                                <enumeratedValue><name>OKAY</name><description>OKAY</description><value>0</value></enumeratedValue>
+                                <enumeratedValue><name>EXOKAY</name><description>EXOKAY</description><value>1</value></enumeratedValue>
+                                <enumeratedValue><name>SLVERR</name><description>SLVERR</description><value>2</value></enumeratedValue>
+                                <enumeratedValue><name>DECERR</name><description>DECERR</description><value>3</value></enumeratedValue>
+                            </enumeratedValues>
+                        </field>
+                    </fields>
+                </register>
+            </registers>
+        </peripheral>
+    </peripherals>
+</device>
