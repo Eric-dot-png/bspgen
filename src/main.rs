@@ -71,27 +71,36 @@ fn main() -> anyhow::Result<()> {
         println!("Backend created successfully");
     }
 
-    let copied = backend.copy_static_files()?;
-    if args.debug {
-        println!("Copied {} static file(s)", copied);
+    if !args.peripherals_only {
+        let copied = backend.copy_static_files()?;
+        if args.debug {
+            println!("Copied {} static file(s)", copied);
+        }
     }
 
-    let rendered = backend.render_general()?;
-    if !rendered && args.debug {
-        println!("Warning: general info template not rendered")
+    if !args.peripherals_only {
+        let rendered = backend.render_general()?;
+        if !rendered && args.debug {
+            println!("Warning: general info template not rendered")
+        }
+    }
+    
+    if !args.peripherals_only {
+        let rendered = backend.render_cpu()?;
+        if !rendered && args.debug {
+            println!("Warning: cpu info template not rendered")
+        }
     }
 
-    let rendered = backend.render_cpu()?;
-    if !rendered && args.debug {
-        println!("Warning: cpu info template not rendered")
+    if !args.peripherals_only {
+        let rendered = backend.render_interrupts()?;
+        if !rendered && args.debug {
+            println!("Warning: interrupts template not rendered")
+        }
     }
 
-    let rendered = backend.render_interrupts()?;
-    if !rendered && args.debug {
-        println!("Warning: interrupts template not rendered")
-    }
-
-    let rendered_extra = backend.render_peripherals(args.debug && args.verbose)?;
+    let rendered_extra = backend.render_peripherals(args.debug && args.verbose, 
+                                                    args.peripherals_only)?;
     if args.debug {
         if !rendered_extra {
             println!("Warning: did not render top-level peripherals file")

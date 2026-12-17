@@ -256,7 +256,11 @@ impl<'a> Backend<'a> {
     /// Renders `peripheral.j2` once per group of peripherals that share a
     /// layout, into `<file_stem>.<ext>`, and then the optional
     /// `peripherals.j2` once, with all of them.
-    pub fn render_peripherals(&self, debug: bool) -> anyhow::Result<bool> {
+    pub fn render_peripherals(
+        &self, 
+        debug: bool, 
+        omit_peripherals: bool
+    ) -> anyhow::Result<bool> {
         const TEMPLATE : &str = "peripheral.j2";
         const INDEX_TEMPLATE : &str = "peripherals.j2";
         let template = self.required_template(TEMPLATE)?;
@@ -295,7 +299,7 @@ impl<'a> Backend<'a> {
             ))?;
         }
 
-        if let Some(index) = self.get_template(INDEX_TEMPLATE)? {
+        if !omit_peripherals && let Some(index) = self.get_template(INDEX_TEMPLATE)? {
             let out = index.render(context! {
                 license     => &self.device.license_text,
                 device_name => &self.device.name,

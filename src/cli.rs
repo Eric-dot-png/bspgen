@@ -39,6 +39,11 @@ pub struct Args {
     #[arg(short, long)]
     pub name_config: Option<PathBuf>,
 
+    /// Flag to tell the generator to only generate peripheral files.
+    /// Note that this WILL NOT generate the 'peripherals.<ext>' file.
+    #[arg(short,long)]
+    pub peripherals_only: bool,
+
     #[arg(short, long)]
     pub debug: bool, 
 
