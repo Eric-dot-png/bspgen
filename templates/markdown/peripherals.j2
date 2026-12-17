@@ -1,0 +1,7 @@
+# {{ device_name }} Peripherals
+
+| Peripheral |
+|------------|
+{% for peripheral in peripherals | sort %}
+| [{{ peripheral }}]({{ peripheral | lower }}.{{ extension }}) |
+{% endfor %}

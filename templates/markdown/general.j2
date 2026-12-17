@@ -1,0 +1,11 @@
+# {{ name }}
+
+| Property           | Value |
+|--------------------|-------|
+| Vendor             | {{ vendor or "" }} |
+| Vendor ID          | {{ vendor_id or "" }} |
+| Name               | {{ name }} |
+| Series             | {{ series or "" }} |
+| Version            | {{ version or "" }} |
+| Description        | {{ (description or "") | oneline | replace("|", "\|") }} |
+| SVD Schema Version | {{ svd_schema_version or "" }} |

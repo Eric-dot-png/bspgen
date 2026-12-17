@@ -1,0 +1,123 @@
+{%- macro CELL(value) -%}
+{{ (value if value is not none else "") | string | oneline | replace("|", "\|") }}
+{%- endmacro -%}
+
+{%- macro HEX(value) -%}
+{{ (value | hex) if value is not none else "" }}
+{%- endmacro -%}
+
+{%- macro DEFINE_ENUMS(field) -%}
+{% for enum in field.enumeratedValues %}
+{% if enum.derivedFrom and enum.name != enum.derivedFrom %}
+
+Enumeration `{{ enum.name }}` is derived from `{{ enum.derivedFrom }}`.
+
+{% elif not enum.derivedFrom %}
+
+Enumeration `{{ enum.name }}`:
+
+| Name | Value | Description |
+|------|-------|-------------|
+{% for value in enum["values"] %}
+| {{ CELL(value.name) }} | {{ CELL(value.value) }} | {{ CELL(value.description) }} |
+{% endfor %}
+
+{% endif %}
+{% endfor %}
+{%- endmacro -%}
+
+{%- macro DEFINE_REGISTER(path, register) -%}
+{%- set register = register['register'] -%}
+{%- set fields = register.fields -%}
+{%- set title = path + register.name -%}
+
+### Register `{{ title }}`
+
+{{ CELL(register.description) }}
+
+| Property     | Value |
+|--------------|-------|
+| Offset       | {{ HEX(register.addressOffset) }} |
+| Size (bits)  | {{ CELL(register.size) }} |
+| Access       | {{ CELL(register.access) }} |
+| Reset Value  | {{ HEX(register.resetValue) }} |
+{% if register.dim %}
+| Dim          | {{ register.dim }} |
+| Dim Increment | {{ HEX(register.dimIncrement) }} |
+{% endif %}
+
+{% if fields %}
+| Field | Bit Offset | Width | Access | Description |
+|-------|------------|-------|--------|-------------|
+{% for field in fields %}
+| {{ CELL(field.name) }}{{ " (array of %s)" | format(field.dim) if field.dim }} | {{ field | bit_offset }} | {{ field | bit_width }} | {{ CELL(field.access) }} | {{ CELL(field.description) }} |
+{% endfor %}
+
+{% for field in fields %}
+{% if field.enumeratedValues %}
+#### `{{ field.name }}` enumerations
+{{ DEFINE_ENUMS(field) }}
+{% endif %}
+{% endfor %}
+{% endif %}
+{%- endmacro -%}
+
+{%- macro DEFINE_CLUSTER(path, cluster) -%}
+{%- set cluster = cluster['cluster'] -%}
+{%- set title = path + cluster.name -%}
+
+### Cluster `{{ title }}`
+
+{{ CELL(cluster.description) }}
+
+| Property      | Value |
+|---------------|-------|
+| Offset        | {{ HEX(cluster.addressOffset) }} |
+{% if cluster.dim %}
+| Dim           | {{ cluster.dim }} |
+| Dim Increment | {{ HEX(cluster.dimIncrement) }} |
+{% endif %}
+
+{% for child in cluster.children %}
+{{ DEFINE_REGISTER_TYPE(title + ".", child) }}
+{% endfor %}
+{%- endmacro -%}
+
+{%- macro DEFINE_REGISTER_TYPE(path, child) -%}
+{%- set type = (child | list)[0] -%}
+{%- if type == 'register' -%} {{ DEFINE_REGISTER(path, child) }}
+{%- elif type == 'cluster' -%} {{ DEFINE_CLUSTER(path, child) }}
+{%- endif -%}
+{%- endmacro -%}
+
+# {{ peripheral_name }}
+
+## Instances
+
+| Name | Base Address | Description |
+|------|--------------|-------------|
+{% for instance in instances %}
+| {{ CELL(instance.name) }} | {{ HEX(instance.baseAddress) }} | {{ CELL(instance.description) }} |
+{% endfor %}
+
+## Registers
+
+{% if spec.registers is not none %}
+| Name | Offset | Size | Access | Reset Value | Description |
+|------|--------|------|--------|-------------|-------------|
+{% for child in spec.registers %}
+{% if (child | list)[0] == 'register' %}
+{% set r = child['register'] %}
+| {{ CELL(r.name) }}{{ " [%s]" | format(r.dim) if r.dim }} | {{ HEX(r.addressOffset) }} | {{ CELL(r.size) }} | {{ CELL(r.access) }} | {{ HEX(r.resetValue) }} | {{ CELL(r.description) }} |
+{% else %}
+{% set c = child['cluster'] %}
+| {{ CELL(c.name) }}{{ " [%s]" | format(c.dim) if c.dim }} (cluster) | {{ HEX(c.addressOffset) }} | | | | {{ CELL(c.description) }} |
+{% endif %}
+{% endfor %}
+
+## Details
+
+{% for child in spec.registers %}
+{{ DEFINE_REGISTER_TYPE("", child) }}
+{% endfor %}
+{% endif %}

@@ -1,0 +1,20 @@
+# {{ device_name }} CPU
+
+| Property                | Value |
+|-------------------------|-------|
+| Name                    | {{ name }} |
+| Revision                | {{ rev }} |
+| Endianness              | {{ endian }} |
+| MPU present             | {{ mpu | lower }} |
+| FPU present             | {{ fpu | lower }} |
+| VTOR present            | {{ (vtor_present if vtor_present is not none else "") | lower }} |
+| NVIC priority bits      | {{ num_nvic_bits }} |
+| Number of interrupts    | {{ num_interrupts }} |
+
+## Core Exceptions
+
+| Name | Value | Description |
+|------|-------|-------------|
+{% for exception in core_exceptions %}
+| {{ exception.name }} | {{ exception.value }} | {{ (exception.description or "") | oneline | replace("|", "\|") }} |
+{% endfor %}

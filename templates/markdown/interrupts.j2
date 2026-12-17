@@ -1,0 +1,10 @@
+# {{ device_name }} Interrupts
+
+| Name | Value | Description |
+|------|-------|-------------|
+{% for exception in core_exceptions %}
+| {{ exception.name }} | {{ exception.value }} | {{ (exception.description or "") | oneline | replace("|", "\|") }} |
+{% endfor %}
+{% for interrupt in interrupts %}
+| {{ interrupt.name }} | {{ interrupt.value }} | {{ (interrupt.description or "") | oneline | replace("|", "\|") }} |
+{% endfor %}
