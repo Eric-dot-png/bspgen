@@ -66,6 +66,7 @@ fn main() -> anyhow::Result<()> {
         &args.output, 
         &args.ext,
         &opt_settings,
+        args.static_dir.as_ref().unwrap_or(&args.output),
     )?;
     if args.debug {
         println!("Backend created successfully");

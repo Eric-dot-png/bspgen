@@ -34,6 +34,10 @@ pub struct Args {
     /// Output directory
     #[arg(short, long, default_value=".")]
     pub output: PathBuf,
+
+    /// Directory where static template files are copied (defaults to the output directory)
+    #[arg(long)]
+    pub static_dir: Option<PathBuf>,
     
     /// Configuration for peripheral naming 
     #[arg(short, long)]

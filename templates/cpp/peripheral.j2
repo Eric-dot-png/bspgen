@@ -192,10 +192,10 @@ struct {{ name }} : bsp::scope<{{parent_name}}, {{ offset }}>
 
 #pragma once
 
-#include "bsplib/register.h"
-#include "bsplib/cluster.h"
-#include "bsplib/utility.h"
-#include "bsplib/bitfield.h"
+#include "{{ bsplib_include }}register.h"
+#include "{{ bsplib_include }}cluster.h"
+#include "{{ bsplib_include }}utility.h"
+#include "{{ bsplib_include }}bitfield.h"
 
 #include <cstdint>
 

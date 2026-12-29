@@ -3,6 +3,7 @@ use minijinja::{context, path_loader, Environment, ErrorKind, Template};
 use minijinja::syntax::SyntaxConfig;
 use minijinja::{Value,value::Serde};
 use std::collections::HashMap;
+use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use anyhow::{Context, Result};
 
@@ -24,6 +25,9 @@ pub struct Backend<'a> {
 
     /// Output directory 
     pub output_dir: &'a PathBuf, 
+
+    /// Directory where static template files are copied.
+    pub static_dir: &'a Path,
 
     /// Output file extension
     pub ext: &'a str,
@@ -50,6 +54,10 @@ pub enum Error {
         output: PathBuf,
         templates: PathBuf
     },
+    StaticDirInTemplates {
+        static_dir: PathBuf,
+        templates: PathBuf,
+    },
     UnsupportedCpu{
         name: String
     }
@@ -70,6 +78,9 @@ impl std::fmt::Display for Error {
             Self::OutputInTemplates { output, templates } => {
                 write!(f, "output directory \"{}\" must not be inside template directory \"{}\"", output.display(), templates.display())
             },
+            Self::StaticDirInTemplates { static_dir, templates } => {
+                write!(f, "static directory \"{}\" must not be inside template directory \"{}\"", static_dir.display(), templates.display())
+            }
             Self::UnsupportedCpu { name } => {
                 write!(f, "Cpu of type {} is not supported.", name)
             }
@@ -87,6 +98,7 @@ impl<'a> Backend<'a> {
         output_dir: &'a PathBuf,
         ext: &'a str,
         opt: &'a OptimizationSettings,
+        static_dir: &'a Path,
     ) -> Result<Self> {
         if !template_dir.try_exists()? || !template_dir.is_dir() {
             Err(Error::DirectoryDNE{
@@ -107,6 +119,12 @@ impl<'a> Backend<'a> {
                 templates: template_dir.to_path_buf()
             }.into())
         }
+        else if resolved_path(static_dir)?.starts_with(template_dir.canonicalize()?) {
+            Err(Error::StaticDirInTemplates {
+                static_dir: static_dir.to_path_buf(),
+                templates: template_dir.to_path_buf(),
+            }.into())
+        }
         else {
             let mut env = Environment::new();
 
@@ -124,7 +142,7 @@ impl<'a> Backend<'a> {
             env.add_filter("bit_offset", filters::bit_offset);
             env.add_filter("bit_width", filters::bit_width);
             env.set_loader(path_loader(template_dir));
-            Ok( Backend{device, env, template_dir, output_dir, ext, opt} )
+            Ok( Backend{device, env, template_dir, output_dir, static_dir, ext, opt} )
         }
     }
 
@@ -151,7 +169,7 @@ impl<'a> Backend<'a> {
     }
 
     /// Copies every non-`.j2` file under the template directory into the
-    /// output directory, preserving relative paths. Returns the number of
+    /// static directory, preserving relative paths. Returns the number of
     /// files copied.
     pub fn copy_static_files(&self) -> anyhow::Result<usize> {
         fn walk(dir: &Path, root: &Path, out: &Path, n: &mut usize) -> Result<()> {
@@ -172,7 +190,8 @@ impl<'a> Backend<'a> {
         }
 
         let mut n = 0;
-        walk(self.template_dir, self.template_dir, self.output_dir, &mut n)?;
+        std::fs::create_dir_all(self.static_dir)?;
+        walk(self.template_dir, self.template_dir, self.static_dir, &mut n)?;
         Ok(n)
     }
 
@@ -289,6 +308,7 @@ impl<'a> Backend<'a> {
                 spec            => Value::from(Serde(spec)),
                 instances       => Value::from(Serde(instances)),
                 extension       => self.ext,
+                bsplib_include  => bsplib_include_path(self.output_dir, self.static_dir)?
             }).with_context(|| format!(
                 "failed to render {} for peripheral \"{}\"", TEMPLATE, peripheral_name
             ))?;
@@ -312,6 +332,65 @@ impl<'a> Backend<'a> {
         }
         Ok(false)
     }
+}
+
+/// Resolve a path lexically and canonicalize the longest existing prefix.
+fn resolved_path(path: &Path) -> Result<PathBuf> {
+    let cwd = std::env::current_dir()?;
+    let absolute = if path.is_absolute() { path.to_path_buf() } else { cwd.join(path) };
+    let mut normalized = PathBuf::new();
+    for component in absolute.components() {
+        match component {
+            std::path::Component::CurDir => {}
+            std::path::Component::ParentDir => {
+                if normalized.file_name().is_some() {
+                    normalized.pop();
+                } else if !normalized.has_root() {
+                    normalized.push(component.as_os_str());
+                }
+            }
+            _ => normalized.push(component.as_os_str()),
+        }
+    }
+
+    let mut existing = normalized.clone();
+    let mut suffix = Vec::new();
+    while !existing.exists() {
+        if let Some(name) = existing.file_name() {
+            suffix.push(name.to_os_string());
+            existing.pop();
+        } else {
+            break;
+        }
+    }
+    let mut resolved = existing.canonicalize()?;
+    for component in suffix.iter().rev() {
+        resolved.push(component);
+    }
+    Ok(resolved)
+}
+
+/// Return the include prefix from generated peripheral files to `static_dir/bsplib`.
+/// Both paths are interpreted from the current working directory; the static
+/// directory need not exist before static files are copied.
+fn bsplib_include_path(output_dir: &Path, static_dir: &Path) -> Result<String> {
+    let from = resolved_path(output_dir)?;
+    let to = resolved_path(static_dir)?;
+    let from_parts: Vec<OsString> = from.components().map(|c| c.as_os_str().to_os_string()).collect();
+    let to_parts: Vec<OsString> = to.components().map(|c| c.as_os_str().to_os_string()).collect();
+    let common = from_parts.iter().zip(&to_parts).take_while(|(a, b)| a == b).count();
+
+    let mut relative = PathBuf::new();
+    for _ in common..from_parts.len() {
+        relative.push("..");
+    }
+    for part in &to_parts[common..] {
+        relative.push(part);
+    }
+    relative.push("bsplib");
+
+    let include = relative.to_string_lossy().replace('\\', "/");
+    Ok(format!("{}/", include))
 }
 
    
