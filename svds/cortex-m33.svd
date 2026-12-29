@@ -62,7 +62,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Interruption_of_multi_cycle_instructions</name>
+                  <name>NO_INTERRUPTION</name>
                   <description>Interruption of multi-cycle instructions disabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -98,7 +98,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Out_of_order_floating_point_completion_d</name>
+                  <name>IN_ORDER_COMPLETION</name>
                   <description>Out-of-order floating-point completion disabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -116,7 +116,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>FPU_exception_outputs_disabled</name>
+                  <name>DISABLED</name>
                   <description>FPU exception outputs disabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -134,7 +134,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>ITM_and_DWT_ATB_flush_disabled</name>
+                  <name>DISABLED</name>
                   <description>ITM and DWT ATB flush disabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -206,12 +206,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Counting_down_to_zero_does_not_assert_th</name>
+                  <name>NO_EXCEPTION</name>
                   <description>Counting down to zero does not assert the SysTick exception request</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Counting_down_to_zero_asserts_the_SysTic</name>
+                  <name>EXCEPTION</name>
                   <description>Counting down to zero asserts the SysTick exception request</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -224,7 +224,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>External_reference_clock</name>
+                  <name>EXTERNAL</name>
                   <description>External reference clock</description>
                   <value>0</value>
                 </enumeratedValue>
@@ -243,12 +243,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <readAction>clear</readAction>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Timer_has_not_counted_to_0</name>
+                  <name>NOT_COUNTED</name>
                   <description>Timer has not counted to 0</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Timer_counted_to_0</name>
+                  <name>COUNTED</name>
                   <description>Timer counted to 0</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -312,12 +312,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>TENMS_value_is_exact</name>
+                  <name>EXACT</name>
                   <description>TENMS value is exact</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>TENMS_value_is_inexact_or_not_given</name>
+                  <name>INEXACT</name>
                   <description>TENMS value is inexact, or not given</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -331,12 +331,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Reference_clock_provided</name>
+                  <name>PROVIDED</name>
                   <description>Reference clock provided</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>No_reference_clock_provided</name>
+                  <name>NOT_PROVIDED</name>
                   <description>No reference clock provided</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -655,12 +655,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>There_are_pre_empted_active_exceptions_t</name>
+                  <name>PREEMPTED_EXCEPTIONS</name>
                   <description>There are pre-empted active exceptions to execute</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>There_are_no_active_exceptions_or_the_cu</name>
+                  <name>NO_PREEMPTED_EXCEPTIONS</name>
                   <description>There are no active exceptions, or the current exception is the only active exception</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -681,12 +681,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Interrupt_not_pending</name>
+                  <name>NOT_PENDING</name>
                   <description>Interrupt not pending</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Interrupt_pending</name>
+                  <name>PENDING</name>
                   <description>Interrupt pending</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -700,12 +700,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Pending_exception_is_not_handled_on_exit</name>
+                  <name>NOT_HANDLED_ON_EXIT</name>
                   <description>Pending exception is not handled on exit from debug state</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Pending_exception_is_handled_on_exit_fro</name>
+                  <name>HANDLED_ON_EXIT</name>
                   <description>Pending exception is handled on exit from debug state</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -731,7 +731,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Removes_the_pending_state_from_the_SysTi</name>
+                  <name>CLEAR_PENDING</name>
                   <description>Removes the pending state from the SysTick exception</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -744,12 +744,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>No_effect_or_SysTick_exception_is_not_pe</name>
+                  <name>NOT_PENDING</name>
                   <description>No effect or SysTick exception is not pending</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Pend_SysTick_or_SysTick_exception_is_pen</name>
+                  <name>PENDING</name>
                   <description>Pend SysTick or SysTick exception is pending</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -768,7 +768,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Removes_the_pending_state_from_the_PendS</name>
+                  <name>CLEAR_PENDING</name>
                   <description>Removes the pending state from the PendSV exception</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -781,12 +781,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>No_effect_or_PendSV_exception_is_not_pen</name>
+                  <name>NOT_PENDING</name>
                   <description>No effect or PendSV exception is not pending</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Pend_PendSV_or_PendSV_exception_is_pendi</name>
+                  <name>PENDING</name>
                   <description>Pend PendSV or PendSV exception is pending</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -818,12 +818,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>No_effect_or_NMI_exception_is_not_pendin</name>
+                  <name>NOT_PENDING</name>
                   <description>No effect or NMI exception is not pending</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Pend_NMI_or_NMI_exception_is_pending</name>
+                  <name>PENDING</name>
                   <description>Pend NMI or NMI exception is pending</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -869,12 +869,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Do_not_request_a_system_reset</name>
+                  <name>NO_RESET</name>
                   <description>Do not request a system reset</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Request_a_system_reset</name>
+                  <name>RESET</name>
                   <description>Request a system reset</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -887,12 +887,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>SYSRESETREQ_functionality_is_available_t</name>
+                  <name>BOTH_SECURITY_STATES</name>
                   <description>SYSRESETREQ functionality is available to both Security states</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>SYSRESETREQ_functionality_is_only_availa</name>
+                  <name>SECURE_ONLY</name>
                   <description>SYSRESETREQ functionality is only available to Secure state</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -953,12 +953,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>BusFault_HardFault_and_NMI_are_Secure</name>
+                  <name>SECURE</name>
                   <description>BusFault, HardFault, and NMI are Secure</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>BusFault_and_NMI_are_Non_secure_and_exce</name>
+                  <name>NONSECURE</name>
                   <description>BusFault and NMI are Non-secure and exceptions can target Non-secure HardFault</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -971,12 +971,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Priority_ranges_of_Secure_and_Non_secure</name>
+                  <name>IDENTICAL</name>
                   <description>Priority ranges of Secure and Non-secure exceptions are identical</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Non_secure_exceptions_are_de_prioritized</name>
+                  <name>NONSECURE_DEPRIORITIZED</name>
                   <description>Non-secure exceptions are de-prioritized</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1024,12 +1024,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Do_not_sleep_when_returning_to_Thread_mo</name>
+                  <name>NO_SLEEP</name>
                   <description>Do not sleep when returning to Thread mode</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Enter_sleep_or_deep_sleep_on_return_from</name>
+                  <name>SLEEP_ON_RETURN</name>
                   <description>Enter sleep, or deep sleep, on return from an ISR</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1060,12 +1060,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>SLEEPDEEP_bit_accessible_from_both_Secur</name>
+                  <name>BOTH_SECURITY_STATES</name>
                   <description>SLEEPDEEP bit accessible from both Security states</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>SLEEPDEEP_bit_behaves_as_RAZ_WI_when_acc</name>
+                  <name>RAZ_WI_NONSECURE</name>
                   <description>SLEEPDEEP bit behaves as RAZ/WI when accessed from Non-secure state</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1078,12 +1078,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Only_enabled_interrupts_or_events_can_wa</name>
+                  <name>ENABLED_ONLY</name>
                   <description>Only enabled interrupts or events can wake up the processor; disabled interrupts are excluded</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Enabled_events_and_all_interrupts_includ</name>
+                  <name>ALL_INTERRUPTS</name>
                   <description>Enabled events and all interrupts, including disabled interrupts, can wake up the processor</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1106,12 +1106,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Unprivileged_accesses_to_the_STIR_genera</name>
+                  <name>FAULT</name>
                   <description>Unprivileged accesses to the STIR generate a fault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Unprivileged_accesses_to_the_STIR_are_pe</name>
+                  <name>PERMITTED</name>
                   <description>Unprivileged accesses to the STIR are permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1124,12 +1124,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Unaligned_trapping_disabled</name>
+                  <name>DISABLED</name>
                   <description>Unaligned trapping disabled</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Unaligned_trapping_enabled</name>
+                  <name>ENABLED</name>
                   <description>Unaligned trapping enabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1142,12 +1142,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>DIVBYZERO_UsageFault_generation_disabled</name>
+                  <name>DISABLED</name>
                   <description>DIVBYZERO UsageFault generation disabled</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>DIVBYZERO_UsageFault_generation_enabled</name>
+                  <name>ENABLED</name>
                   <description>DIVBYZERO UsageFault generation enabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1160,12 +1160,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Precise_bus_faults_are_not_ignored</name>
+                  <name>NOT_IGNORED</name>
                   <description>Precise bus faults are not ignored</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Precise_bus_faults_at_requested_prioriti</name>
+                  <name>IGNORED</name>
                   <description>Precise bus faults at requested priorities of less than 0 are ignored</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1178,12 +1178,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Stack_limit_faults_not_ignored</name>
+                  <name>NOT_IGNORED</name>
                   <description>Stack limit faults not ignored</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Stack_limit_faults_at_requested_prioriti</name>
+                  <name>IGNORED</name>
                   <description>Stack limit faults at requested priorities of less than 0 ignored</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1430,12 +1430,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1449,12 +1449,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1468,12 +1468,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1487,12 +1487,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1506,12 +1506,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1525,12 +1525,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1544,12 +1544,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1563,12 +1563,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1582,12 +1582,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1601,12 +1601,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1620,12 +1620,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1639,12 +1639,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1658,12 +1658,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1677,12 +1677,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1696,12 +1696,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1715,12 +1715,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1734,12 +1734,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1753,12 +1753,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1772,12 +1772,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1801,12 +1801,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1820,12 +1820,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1839,12 +1839,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1858,12 +1858,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1877,12 +1877,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1896,12 +1896,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1925,12 +1925,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1944,12 +1944,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1963,12 +1963,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1982,12 +1982,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2001,12 +2001,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2020,12 +2020,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2049,12 +2049,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2068,12 +2068,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2087,12 +2087,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2106,12 +2106,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2125,12 +2125,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2144,12 +2144,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2163,12 +2163,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2192,12 +2192,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>No_HardFault_on_vector_table_read</name>
+                  <name>NO_HARDFAULT</name>
                   <description>No HardFault on vector table read</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>HardFault_on_vector_table_read</name>
+                  <name>HARDFAULT</name>
                   <description>HardFault on vector table read</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2211,12 +2211,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <modifiedWriteValues>oneToClear</modifiedWriteValues>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>No_forced_HardFault</name>
+                  <name>NOT_FORCED</name>
                   <description>No forced HardFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Forced_HardFault</name>
+                  <name>FORCED</name>
                   <description>Forced HardFault</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2501,12 +2501,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_secure_accesses_to_this_coprocessor_</name>
+                  <name>FAULT</name>
                   <description>Non-secure accesses to this coprocessor generate a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Non_secure_access_to_this_coprocessor_pe</name>
+                  <name>PERMITTED</name>
                   <description>Non-secure access to this coprocessor permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2519,12 +2519,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_secure_accesses_to_this_coprocessor_</name>
+                  <name>FAULT</name>
                   <description>Non-secure accesses to this coprocessor generate a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Non_secure_access_to_this_coprocessor_pe</name>
+                  <name>PERMITTED</name>
                   <description>Non-secure access to this coprocessor permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2537,12 +2537,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_secure_accesses_to_this_coprocessor_</name>
+                  <name>FAULT</name>
                   <description>Non-secure accesses to this coprocessor generate a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Non_secure_access_to_this_coprocessor_pe</name>
+                  <name>PERMITTED</name>
                   <description>Non-secure access to this coprocessor permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2555,12 +2555,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_secure_accesses_to_this_coprocessor_</name>
+                  <name>FAULT</name>
                   <description>Non-secure accesses to this coprocessor generate a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Non_secure_access_to_this_coprocessor_pe</name>
+                  <name>PERMITTED</name>
                   <description>Non-secure access to this coprocessor permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2573,12 +2573,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_secure_accesses_to_this_coprocessor_</name>
+                  <name>FAULT</name>
                   <description>Non-secure accesses to this coprocessor generate a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Non_secure_access_to_this_coprocessor_pe</name>
+                  <name>PERMITTED</name>
                   <description>Non-secure access to this coprocessor permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2591,12 +2591,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_secure_accesses_to_this_coprocessor_</name>
+                  <name>FAULT</name>
                   <description>Non-secure accesses to this coprocessor generate a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Non_secure_access_to_this_coprocessor_pe</name>
+                  <name>PERMITTED</name>
                   <description>Non-secure access to this coprocessor permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2609,12 +2609,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_secure_accesses_to_this_coprocessor_</name>
+                  <name>FAULT</name>
                   <description>Non-secure accesses to this coprocessor generate a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Non_secure_access_to_this_coprocessor_pe</name>
+                  <name>PERMITTED</name>
                   <description>Non-secure access to this coprocessor permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2627,12 +2627,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_secure_accesses_to_this_coprocessor_</name>
+                  <name>FAULT</name>
                   <description>Non-secure accesses to this coprocessor generate a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Non_secure_access_to_this_coprocessor_pe</name>
+                  <name>PERMITTED</name>
                   <description>Non-secure access to this coprocessor permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2645,12 +2645,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_secure_accesses_to_the_Floating_poin</name>
+                  <name>FAULT</name>
                   <description>Non-secure accesses to the Floating-point Extension generate a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Non_secure_access_to_the_Floating_point_</name>
+                  <name>PERMITTED</name>
                   <description>Non-secure access to the Floating-point Extension permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2754,12 +2754,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>MPU_is_disabled_during_HardFault_and_NMI</name>
+                  <name>DISABLED</name>
                   <description>MPU is disabled during HardFault and NMI handlers regardless of ENABLE</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>MPU_is_enabled_during_HardFault_and_NMI_</name>
+                  <name>ENABLED</name>
                   <description>MPU is enabled during HardFault and NMI handlers</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2772,12 +2772,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Disables_use_of_the_default_memory_map_a</name>
+                  <name>DISABLED</name>
                   <description>Disables use of the default memory map; any access not covered by an enabled region causes a fault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Enables_use_of_the_default_memory_map_as</name>
+                  <name>ENABLED</name>
                   <description>Enables use of the default memory map as a background region for privileged accesses</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2816,12 +2816,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Execution_only_permitted_if_read_permitt</name>
+                  <name>EXECUTE_ONLY</name>
                   <description>Execution only permitted if read permitted</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Execution_not_permitted</name>
+                  <name>NO_EXECUTE</name>
                   <description>Execution not permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2944,12 +2944,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Execution_only_permitted_if_read_permitt</name>
+                  <name>EXECUTE_ONLY</name>
                   <description>Execution only permitted if read permitted</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Execution_not_permitted</name>
+                  <name>NO_EXECUTE</name>
                   <description>Execution not permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3153,12 +3153,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>The_SAU_is_disabled</name>
+                  <name>DISABLED</name>
                   <description>The SAU is disabled</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>The_SAU_is_enabled</name>
+                  <name>ENABLED</name>
                   <description>The SAU is enabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3171,12 +3171,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Memory_is_marked_as_Secure_and_is_not_No</name>
+                  <name>SECURE</name>
                   <description>Memory is marked as Secure and is not Non-secure callable</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Memory_is_marked_as_Non_secure</name>
+                  <name>NONSECURE</name>
                   <description>Memory is marked as Non-secure</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3249,12 +3249,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>SAU_region_is_disabled</name>
+                  <name>DISABLED</name>
                   <description>SAU region is disabled</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>SAU_region_is_enabled</name>
+                  <name>ENABLED</name>
                   <description>SAU region is enabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3267,12 +3267,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Region_is_not_Non_secure_callable</name>
+                  <name>NOT_CALLABLE</name>
                   <description>Region is not Non-secure callable</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Region_is_Non_secure_callable</name>
+                  <name>CALLABLE</name>
                   <description>Region is Non-secure callable</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3301,12 +3301,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3319,12 +3319,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3337,12 +3337,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3355,12 +3355,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3373,12 +3373,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3391,12 +3391,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3409,12 +3409,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>SFAR_content_not_valid</name>
+                  <name>INVALID</name>
                   <description>SFAR content not valid</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>SFAR_content_valid</name>
+                  <name>VALID</name>
                   <description>SFAR content valid</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3427,12 +3427,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Error_has_not_occurred</name>
+                  <name>NO_ERROR</name>
                   <description>Error has not occurred</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Error_has_occurred</name>
+                  <name>ERROR</name>
                   <description>Error has occurred</description>
                   <value>1</value>
                 </enumeratedValue>
