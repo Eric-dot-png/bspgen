@@ -57,12 +57,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Normal_operation</name>
+                  <name>NORMAL</name>
                   <description>Normal operation</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>NO_INTERRUPTION</name>
+                  <name>NO_INTERRUPT</name>
                   <description>Interruption of multi-cycle instructions disabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -75,12 +75,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Normal_operation</name>
+                  <name>NORMAL</name>
                   <description>Normal operation</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Dual_issue_disabled</name>
+                  <name>DUAL_ISSUE</name>
                   <description>Dual-issue disabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -93,12 +93,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Normal_operation</name>
+                  <name>NORMAL</name>
                   <description>Normal operation</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>IN_ORDER_COMPLETION</name>
+                  <name>IN_ORDER</name>
                   <description>Out-of-order floating-point completion disabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -111,7 +111,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Normal_operation</name>
+                  <name>NORMAL</name>
                   <description>Normal operation</description>
                   <value>0</value>
                 </enumeratedValue>
@@ -129,7 +129,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Normal_operation</name>
+                  <name>NORMAL</name>
                   <description>Normal operation</description>
                   <value>0</value>
                 </enumeratedValue>
@@ -147,12 +147,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Normal</name>
+                  <name>NORMAL</name>
                   <description>Only shareable addresses assert HEXCL and respond HEXOKAY</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>AllRequests</name>
+                  <name>ALL_REQUESTS</name>
                   <description>All LDREX/STREX requests assert HEXCL and respond HEXOKAY</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -188,12 +188,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Counter_disabled</name>
+                  <name>DISABLED</name>
                   <description>Counter disabled</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Counter_enabled</name>
+                  <name>ENABLED</name>
                   <description>Counter enabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -229,7 +229,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Processor_clock</name>
+                  <name>PROCESSOR</name>
                   <description>Processor clock</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -331,12 +331,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>PROVIDED</name>
+                  <name>REF_PROVIDED</name>
                   <description>Reference clock provided</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>NOT_PROVIDED</name>
+                  <name>NO_REF</name>
                   <description>No reference clock provided</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -568,7 +568,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Patch_0</name>
+                  <name>PATCH0</name>
                   <description>Patch 0</description>
                   <value>0</value>
                 </enumeratedValue>
@@ -582,7 +582,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Cortex_M33</name>
+                  <name>CORTEX_M33</name>
                   <description>Cortex-M33</description>
                   <value>3361</value>
                 </enumeratedValue>
@@ -596,7 +596,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Constant</name>
+                  <name>CONSTANT</name>
                   <description>Constant value 0xF</description>
                   <value>15</value>
                 </enumeratedValue>
@@ -610,7 +610,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Revision_1</name>
+                  <name>REVISION1</name>
                   <description>Revision 1</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -624,7 +624,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Arm</name>
+                  <name>ARM</name>
                   <description>Arm</description>
                   <value>65</value>
                 </enumeratedValue>
@@ -655,12 +655,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>PREEMPTED_EXCEPTIONS</name>
+                  <name>PREEMPTED_ACTIVE</name>
                   <description>There are pre-empted active exceptions to execute</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>NO_PREEMPTED_EXCEPTIONS</name>
+                  <name>NONE_PREEMPTED</name>
                   <description>There are no active exceptions, or the current exception is the only active exception</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -700,12 +700,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>NOT_HANDLED_ON_EXIT</name>
+                  <name>NOT_HANDLED</name>
                   <description>Pending exception is not handled on exit from debug state</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>HANDLED_ON_EXIT</name>
+                  <name>HANDLED</name>
                   <description>Pending exception is handled on exit from debug state</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -726,7 +726,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>write-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>No_effect</name>
+                  <name>NO_EFFECT</name>
                   <description>No effect</description>
                   <value>0</value>
                 </enumeratedValue>
@@ -763,7 +763,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>write-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>No_effect</name>
+                  <name>NO_EFFECT</name>
                   <description>No effect</description>
                   <value>0</value>
                 </enumeratedValue>
@@ -800,12 +800,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>write-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>No_effect</name>
+                  <name>NO_EFFECT</name>
                   <description>No effect</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Clear_pending_status</name>
+                  <name>CLEAR_PENDING</name>
                   <description>Clear pending status</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -869,12 +869,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>NO_RESET</name>
+                  <name>NO_REQUEST</name>
                   <description>Do not request a system reset</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>RESET</name>
+                  <name>REQUEST</name>
                   <description>Request a system reset</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -887,7 +887,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>BOTH_SECURITY_STATES</name>
+                  <name>BOTH_STATES</name>
                   <description>SYSRESETREQ functionality is available to both Security states</description>
                   <value>0</value>
                 </enumeratedValue>
@@ -905,42 +905,42 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>3</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>PRIGROUP_0</name>
+                  <name>GROUP_7_1</name>
                   <description>Binary point bxxxxxxx.y: 128 group priorities, 2 subpriorities</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>PRIGROUP_1</name>
+                  <name>GROUP_6_2</name>
                   <description>Binary point bxxxxxx.yy: 64 group priorities, 4 subpriorities</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>PRIGROUP_2</name>
+                  <name>GROUP_5_3</name>
                   <description>Binary point bxxxxx.yyy: 32 group priorities, 8 subpriorities</description>
                   <value>2</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>PRIGROUP_3</name>
+                  <name>GROUP_4_4</name>
                   <description>Binary point bxxxx.yyyy: 16 group priorities, 16 subpriorities</description>
                   <value>3</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>PRIGROUP_4</name>
+                  <name>GROUP_3_5</name>
                   <description>Binary point bxxx.yyyyy: 8 group priorities, 32 subpriorities</description>
                   <value>4</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>PRIGROUP_5</name>
+                  <name>GROUP_2_6</name>
                   <description>Binary point bxx.yyyyyy: 4 group priorities, 64 subpriorities</description>
                   <value>5</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>PRIGROUP_6</name>
+                  <name>GROUP_1_7</name>
                   <description>Binary point bx.yyyyyyy: 2 group priorities, 128 subpriorities</description>
                   <value>6</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>PRIGROUP_7</name>
+                  <name>GROUP_0_8</name>
                   <description>Binary point b.yyyyyyyy: 1 group priority, 256 subpriorities</description>
                   <value>7</value>
                 </enumeratedValue>
@@ -976,7 +976,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>NONSECURE_DEPRIORITIZED</name>
+                  <name>NONSECURE_LOW</name>
                   <description>Non-secure exceptions are de-prioritized</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -990,12 +990,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Little_endian</name>
+                  <name>LITTLE</name>
                   <description>Little-endian</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Big_endian</name>
+                  <name>BIG</name>
                   <description>Big-endian</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1029,7 +1029,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>SLEEP_ON_RETURN</name>
+                  <name>SLEEP</name>
                   <description>Enter sleep, or deep sleep, on return from an ISR</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1042,12 +1042,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Sleep</name>
+                  <name>SLEEP</name>
                   <description>Sleep</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Deep_sleep</name>
+                  <name>DEEP_SLEEP</name>
                   <description>Deep sleep</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1060,12 +1060,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>BOTH_SECURITY_STATES</name>
+                  <name>BOTH_STATES</name>
                   <description>SLEEPDEEP bit accessible from both Security states</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>RAZ_WI_NONSECURE</name>
+                  <name>RAZ_WI</name>
                   <description>SLEEPDEEP bit behaves as RAZ/WI when accessed from Non-secure state</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1083,7 +1083,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>ALL_INTERRUPTS</name>
+                  <name>ALL</name>
                   <description>Enabled events and all interrupts, including disabled interrupts, can wake up the processor</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1106,12 +1106,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>FAULT</name>
+                  <name>DISABLE</name>
                   <description>Unprivileged accesses to the STIR generate a fault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>PERMITTED</name>
+                  <name>ENABLE</name>
                   <description>Unprivileged accesses to the STIR are permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1124,12 +1124,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>DISABLED</name>
+                  <name>NO_TRAP</name>
                   <description>Unaligned trapping disabled</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>ENABLED</name>
+                  <name>TRAP</name>
                   <description>Unaligned trapping enabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1142,12 +1142,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>DISABLED</name>
+                  <name>NO_TRAP</name>
                   <description>DIVBYZERO UsageFault generation disabled</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>ENABLED</name>
+                  <name>TRAP</name>
                   <description>DIVBYZERO UsageFault generation enabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -1160,12 +1160,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>NOT_IGNORED</name>
+                  <name>LOCKUP</name>
                   <description>Precise bus faults are not ignored</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>IGNORED</name>
+                  <name>IGNORE</name>
                   <description>Precise bus faults at requested priorities of less than 0 are ignored</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2278,17 +2278,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Denied</name>
+                  <name>DENIED</name>
                   <description>Access denied. Any attempted access generates a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Privileged_only</name>
+                  <name>PRIV_ONLY</name>
                   <description>Privileged access only. An unprivileged access generates a NOCP UsageFault</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Full</name>
+                  <name>FULL</name>
                   <description>Full access</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2301,17 +2301,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Denied</name>
+                  <name>DENIED</name>
                   <description>Access denied. Any attempted access generates a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Privileged_only</name>
+                  <name>PRIV_ONLY</name>
                   <description>Privileged access only. An unprivileged access generates a NOCP UsageFault</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Full</name>
+                  <name>FULL</name>
                   <description>Full access</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2324,17 +2324,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Denied</name>
+                  <name>DENIED</name>
                   <description>Access denied. Any attempted access generates a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Privileged_only</name>
+                  <name>PRIV_ONLY</name>
                   <description>Privileged access only. An unprivileged access generates a NOCP UsageFault</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Full</name>
+                  <name>FULL</name>
                   <description>Full access</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2347,17 +2347,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Denied</name>
+                  <name>DENIED</name>
                   <description>Access denied. Any attempted access generates a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Privileged_only</name>
+                  <name>PRIV_ONLY</name>
                   <description>Privileged access only. An unprivileged access generates a NOCP UsageFault</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Full</name>
+                  <name>FULL</name>
                   <description>Full access</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2370,17 +2370,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Denied</name>
+                  <name>DENIED</name>
                   <description>Access denied. Any attempted access generates a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Privileged_only</name>
+                  <name>PRIV_ONLY</name>
                   <description>Privileged access only. An unprivileged access generates a NOCP UsageFault</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Full</name>
+                  <name>FULL</name>
                   <description>Full access</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2393,17 +2393,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Denied</name>
+                  <name>DENIED</name>
                   <description>Access denied. Any attempted access generates a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Privileged_only</name>
+                  <name>PRIV_ONLY</name>
                   <description>Privileged access only. An unprivileged access generates a NOCP UsageFault</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Full</name>
+                  <name>FULL</name>
                   <description>Full access</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2416,17 +2416,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Denied</name>
+                  <name>DENIED</name>
                   <description>Access denied. Any attempted access generates a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Privileged_only</name>
+                  <name>PRIV_ONLY</name>
                   <description>Privileged access only. An unprivileged access generates a NOCP UsageFault</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Full</name>
+                  <name>FULL</name>
                   <description>Full access</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2439,17 +2439,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Denied</name>
+                  <name>DENIED</name>
                   <description>Access denied. Any attempted access generates a NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Privileged_only</name>
+                  <name>PRIV_ONLY</name>
                   <description>Privileged access only. An unprivileged access generates a NOCP UsageFault</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Full</name>
+                  <name>FULL</name>
                   <description>Full access</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2462,17 +2462,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Denied</name>
+                  <name>DENIED</name>
                   <description>All accesses to the FP Extension result in NOCP UsageFault</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Privileged_only</name>
+                  <name>PRIVILEGED</name>
                   <description>Unprivileged accesses to the FP Extension result in NOCP UsageFault</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Full</name>
+                  <name>FULL</name>
                   <description>Full access to the FP Extension</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2694,7 +2694,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Unified</name>
+                  <name>UNIFIED</name>
                   <description>Unified</description>
                   <value>0</value>
                 </enumeratedValue>
@@ -2708,12 +2708,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <access>read-only</access>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Not_present</name>
+                  <name>NOT_PRESENT</name>
                   <description>Zero regions, no MPU</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Eight_regions</name>
+                  <name>REGIONS8</name>
                   <description>Eight regions</description>
                   <value>8</value>
                 </enumeratedValue>
@@ -2736,12 +2736,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>MPU_is_disabled</name>
+                  <name>DISABLED</name>
                   <description>MPU is disabled</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>MPU_is_enabled</name>
+                  <name>ENABLED</name>
                   <description>MPU is enabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2816,12 +2816,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>EXECUTE_ONLY</name>
+                  <name>ENABLED</name>
                   <description>Execution only permitted if read permitted</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>NO_EXECUTE</name>
+                  <name>DISABLED</name>
                   <description>Execution not permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2834,22 +2834,22 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>RW_priv_only</name>
+                  <name>PRIV_RW</name>
                   <description>Read/write by privileged code only</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>RW_any</name>
+                  <name>FULL_ACCESS</name>
                   <description>Read/write by any privilege level</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>RO_priv_only</name>
+                  <name>PRIV_RO</name>
                   <description>Read-only by privileged code only</description>
                   <value>2</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>RO_any</name>
+                  <name>RO</name>
                   <description>Read-only by any privilege level</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2862,17 +2862,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_shareable</name>
+                  <name>NON_SHAREABLE</name>
                   <description>Non-shareable</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Outer_shareable</name>
+                  <name>OUTER_SHAREABLE</name>
                   <description>Outer shareable</description>
                   <value>2</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Inner_shareable</name>
+                  <name>INNER_SHAREABLE</name>
                   <description>Inner shareable</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2901,12 +2901,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Region_disabled</name>
+                  <name>DISABLED</name>
                   <description>Region disabled</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Region_enabled</name>
+                  <name>ENABLED</name>
                   <description>Region enabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2944,12 +2944,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>EXECUTE_ONLY</name>
+                  <name>ENABLED</name>
                   <description>Execution only permitted if read permitted</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>NO_EXECUTE</name>
+                  <name>DISABLED</name>
                   <description>Execution not permitted</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -2962,22 +2962,22 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>RW_priv_only</name>
+                  <name>PRIV_RW</name>
                   <description>Read/write by privileged code only</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>RW_any</name>
+                  <name>FULL_ACCESS</name>
                   <description>Read/write by any privilege level</description>
                   <value>1</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>RO_priv_only</name>
+                  <name>PRIV_RO</name>
                   <description>Read-only by privileged code only</description>
                   <value>2</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>RO_any</name>
+                  <name>RO</name>
                   <description>Read-only by any privilege level</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -2990,17 +2990,17 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>2</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Non_shareable</name>
+                  <name>NON_SHAREABLE</name>
                   <description>Non-shareable</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Outer_shareable</name>
+                  <name>OUTER_SHAREABLE</name>
                   <description>Outer shareable</description>
                   <value>2</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Inner_shareable</name>
+                  <name>INNER_SHAREABLE</name>
                   <description>Inner shareable</description>
                   <value>3</value>
                 </enumeratedValue>
@@ -3032,12 +3032,12 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>Region_disabled</name>
+                  <name>DISABLED</name>
                   <description>Region disabled</description>
                   <value>0</value>
                 </enumeratedValue>
                 <enumeratedValue>
-                  <name>Region_enabled</name>
+                  <name>ENABLED</name>
                   <description>Region enabled</description>
                   <value>1</value>
                 </enumeratedValue>
@@ -3409,7 +3409,7 @@ banked registers are accessible from Secure state at offset +0x00020000.
               <bitWidth>1</bitWidth>
               <enumeratedValues>
                 <enumeratedValue>
-                  <name>INVALID</name>
+                  <name>NOT_VALID</name>
                   <description>SFAR content not valid</description>
                   <value>0</value>
                 </enumeratedValue>
